@@ -42,16 +42,31 @@ body{background:linear-gradient(180deg,#fff0f5 0,#fff9f5 340px,#fff6f8 100%);fon
 header{position:relative;overflow:hidden;background:linear-gradient(125deg,#a64e78,#c56c92 60%,#d98fa8);padding:25px 22px 28px;border-radius:0 0 32px 32px}header:after{content:"♡";position:absolute;right:18px;top:-15px;font-size:128px;line-height:1;color:#ffffff22;transform:rotate(13deg);pointer-events:none}header .eyebrow{letter-spacing:.16em;font-size:10px;font-weight:700}header h1{font-size:25px;letter-spacing:.025em}header p{font-size:12px}.header-mark{display:inline-flex;align-items:center;justify-content:center;width:35px;height:35px;border-radius:13px;background:#ffffff29;margin-bottom:10px;font-size:22px}
 main{padding-top:18px}.monthbar{border-radius:20px;border-color:var(--line);box-shadow:var(--shadow)}.monthbar label{font-weight:650}.summary{background:linear-gradient(130deg,#a64e78,#c16c91);border-radius:24px;padding:20px}.stat{border-radius:15px;background:#ffffff24}.total{letter-spacing:-.03em}.card{border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}.card h2{font-size:16px;display:flex;align-items:center;gap:8px;color:#684054}.card h2:before{content:"";width:9px;height:9px;border-radius:4px;background:#e6a5bd;transform:rotate(45deg);flex:none}.card h2#formTitle:before{display:none}input,select{border-color:#ead5e0;border-radius:14px;background:#fffdfd}input:focus,select:focus{outline:2px solid #e8b4c9;outline-offset:1px}.primary{background:linear-gradient(135deg,#a64e78,#bd658c);border-radius:15px}.secondary{background:#fce7ef;color:#8c4267}.subtle{background:#f6eef4;color:#765469}.tag{background:#fce7ef;color:#8c4267}.fill{background:linear-gradient(90deg,#e5a2b9,#ba7097)}.track{background:#f7e8ef}.month-bar{background:linear-gradient(180deg,#edb4c9,#a95b84)}.person-total{background:#fff0f5;border-color:#f2d7e2;border-radius:20px}.person-total:nth-child(2){background:#f3eefb;border-color:#e4d9f3}.person-total-head{border-color:#edd7e2}.person-total-head small,.person-total-head strong{color:#8b4166}.person-total:nth-child(2) .person-total-head small,.person-total:nth-child(2) .person-total-head strong{color:#70528e}.person-split dt,.usage-summary span{color:#806777}.person-split dd,.usage-summary b{color:#49313e}.usage-summary{background:#fffafc;border-radius:16px}.txrow{background:#fffafb;border-color:#f0dce5;border-radius:18px;padding:14px;gap:10px}.txrow input,.txrow select{font-size:16px;min-height:43px}.txrow label{font-size:11px;font-weight:600}.ok-badge{background:#e8f4ec;color:#38734e}.review-badge{background:#fff0d8;color:#8b5c24}.adjustment-badge{background:#eee6fa;color:#70528e;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:650;margin-left:6px}.pdf-note{line-height:1.75}#pdfStatus{white-space:pre-line;background:#fff5f9;border-radius:14px;padding:12px;margin:10px 0;overflow-wrap:anywhere}#pdfStatus:empty{display:none}.tx-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 6px}.tx-tools input{grid-column:1/-1}.tx-tools select{font-size:13px}.txrow .txremove{border-radius:10px}.toast{background:#684054}.split-warning{background:#fff0d8;color:#805400}
 @media(max-width:420px){main{padding:13px 11px 32px}.card{padding:15px}.summary{padding:18px}.person-total{padding:14px}}
+
+.joint-card{border-color:#e8c9dc}.joint-card h2{font-size:19px;margin-bottom:8px}.joint-section-title{font-size:14px;color:#684054;margin:18px 0 9px;font-weight:700}.joint-balance{background:#fff4f8;border-radius:17px;padding:14px}.joint-balance input{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}.joint-income-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.joint-income-row label{font-size:11px;color:var(--muted);display:block;margin-bottom:4px}.joint-income-row .checkrow{display:flex;align-items:center;font-size:12px;margin:0;min-width:0}.joint-income-row .danger{min-height:36px;padding:5px 11px;font-size:12px;justify-self:end}.joint-income-row input{font-size:16px}.joint-income-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px}.joint-income-foot button{flex:none}.joint-calc{padding:13px;border:1px solid var(--line);border-radius:17px;background:#fffafc;margin-top:16px}.joint-calc dl{margin:0;display:grid;gap:10px}.joint-calc dl div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.joint-calc dt{font-size:12px;color:var(--muted);flex:1;min-width:0}.joint-calc dd{margin:0;font-size:14px;white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}.joint-calc dl .joint-divider{border-top:1px solid var(--line);padding-top:10px}.joint-result{border-radius:17px;padding:14px;background:#f3eefb;margin-top:12px;color:#70528e}.joint-result.short{background:#fce7ef;color:#8c4267}.joint-result b{display:block;font-size:26px;margin:5px 0 0;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.joint-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}.joint-person{background:#fff0f5;border:1px solid #f2d7e2;border-radius:17px;padding:12px;min-width:0}.joint-person:nth-child(2){background:#f3eefb;border-color:#e4d9f3}.joint-person span{display:block;font-size:12px;font-weight:650;overflow-wrap:anywhere;color:#8b4166}.joint-person:nth-child(2) span{color:#70528e}.joint-person b{display:block;margin-top:7px;font-size:clamp(15px,4.5vw,24px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.joint-person small{font-size:11px;color:var(--muted)}.joint-link{color:#8c4267;font-size:12px;font-weight:650}.joint-invalid{outline:2px solid #a13754!important}.joint-note{font-size:12px;color:var(--muted);line-height:1.6}.joint-card input[type=checkbox]{flex:none}.joint-status{font-size:12px;color:var(--red);line-height:1.5}
 </style></head>
 <body>
-<header><div class="header-mark" aria-hidden="true">♡</div><div class="eyebrow">OUR LITTLE BUDGET</div><h1>引き落とし管理</h1><p>今月いくら必要？を、ひと目で。 · Ver.12</p></header>
+<header><div class="header-mark" aria-hidden="true">♡</div><div class="eyebrow">OUR LITTLE BUDGET</div><h1>引き落とし管理</h1><p>今月いくら必要？を、ひと目で。 · Ver.13</p></header>
 <main>
   <div class="monthbar"><label for="month">集計する月</label><input id="month" type="month"></div>
   <section class="summary">
     <div class="label">今月の引き落とし予定合計</div><div class="total" id="total">¥0</div>
     <div class="stats"><div class="stat"><small>登録件数</small><strong id="count">0件</strong></div><div class="stat"><small>支払い済み</small><strong id="paid">¥0</strong></div></div>
   </section>
-  <section class="card" id="paymentSummary"><h2>今月のクレカ支払い額（利用者別）</h2><p class="pdf-note">個人利用分＋家族利用の負担分。上の引き落とし予定合計とは別の集計です。</p><div id="legacyNotice" hidden></div><div id="topTxTotals"></div></section>
+  <section class="card joint-card" id="jointAccount">
+    <h2>共同口座のやりくり</h2>
+    <p class="note">選択した月の残高・収入・支払いから、2人の追加入金額を計算します。</p>
+    <div class="field joint-balance"><label for="jointBalance">現在の共同口座残高（円）</label><input id="jointBalance" type="number" min="-999999999" max="999999999" step="1" inputmode="numeric" placeholder="0"><span class="joint-note">すでに入金・引き落としされた金額を反映した残高を入力。</span></div>
+    <h3 class="joint-section-title">今月の収入</h3>
+    <div id="jointIncomes"></div><datalist id="jointSources"></datalist>
+    <button id="jointAddIncome" class="secondary" type="button" style="width:100%;margin-top:8px">＋ 収入源を追加</button>
+    <p class="note">共同口座へ入る収入を登録。入金済みの収入は残高に含まれているため、再加算しません。</p>
+    <label class="checkrow"><input id="jointFamilyPaid" type="checkbox"> 家族利用分はすべて支払い済み（残高反映済み）</label>
+    <div id="jointSummary" aria-live="polite"></div>
+    <p class="joint-status" id="jointStatus" role="status"></p>
+    <p class="note">収入・残高は月ごとに自動保存。固定費は下の明細で「共同口座の引き落とし」を選択した未払い分を計算します。クレカ明細の家族利用分は別途集計します。</p>
+  </section>
+  <section class="card" id="paymentSummary"><h2>クレカ利用額の内訳（利用者別）</h2><p class="pdf-note">個人利用分＋家族利用の負担分（残高考慮前）。共同口座への追加入金額は上の欄で確認できます。</p><div id="legacyNotice" hidden></div><div id="topTxTotals"></div></section>
   <section class="card">
     <h2 id="formTitle">＋ 引き落としを追加</h2>
     <form id="entryForm">
@@ -61,6 +76,7 @@ main{padding-top:18px}.monthbar{border-radius:20px;border-color:var(--line);box-
         <div class="field"><label for="category">カテゴリ</label><select id="category"></select></div>
         <div class="field"><label for="day">引き落とし日</label><input id="day" type="number" min="1" max="31" value="27" required></div>
         <div class="field"><label for="kind">登録タイプ</label><select id="kind"><option value="once">この月だけ</option><option value="recurring">毎月の固定費</option></select></div>
+        <div class="field wide"><label class="checkrow"><input id="useJoint" type="checkbox"> 共同口座の引き落としとして計算</label><span class="note">家族利用のクレカ明細と重複するカード請求はチェックしないでください。</span></div>
         <div class="field wide"><label class="checkrow"><input id="isPaid" type="checkbox"> この月は支払い済み</label></div>
       </div>
       <button class="primary" id="submitBtn" type="submit">登録する</button>
@@ -80,7 +96,7 @@ main{padding-top:18px}.monthbar{border-radius:20px;border-color:var(--line);box-
   <section class="card" id="cardPdfSection"><h2>クレジットカード明細（PDF）</h2><p class="pdf-note">アメックスの明細は日付・円金額をPDFの文字位置から取得し、支払い先は文字と画像で確認します。照合結果を確認してから登録できます。</p><div class="field"><label for="cardName">カード名（登録・編集）</label><input id="cardName" placeholder="例：メインカード"></div><div class="toolbar"><button type="button" class="secondary" id="addCard">カードを登録</button></div><div id="cardRegistry" class="pdf-note"></div><div class="field"><label for="pdfCard">今回読み込むカード</label><select id="pdfCard"></select></div><div class="field"><label for="pdfFile">利用明細PDF</label><input id="pdfFile" type="file" accept="application/pdf,.pdf"></div><button class="primary" type="button" id="parsePdf">PDFを読み込む</button><div id="pdfStatus" class="pdf-note" aria-live="polite"></div><div class="ratio-fields"><div class="field"><label for="meRatio"><span id="meRatioLabel">利用者1</span>の負担割合（%）</label><input id="meRatio" type="number" min="0" max="100" value="50"></div><div class="field"><label for="wifeRatio"><span id="wifeRatioLabel">利用者2</span>の負担割合（%）</label><input id="wifeRatio" type="number" min="0" max="100" value="50"></div></div><p class="pdf-note">家族利用分をこの割合で分割。合計100%に設定してください。</p><div id="txTotals"></div><div class="tx-tools"><input id="txSearch" type="search" placeholder="支払い先を検索" aria-label="支払い先を検索"><select id="txFilter" aria-label="確認状態"><option value="all">すべての明細</option><option value="review">要確認のみ</option><option value="confirmed">確認済みのみ</option></select><select id="txWho" aria-label="利用者"><option value="all">すべての利用者</option><option value="me">利用者1</option><option value="wife">利用者2</option><option value="family">家族利用</option><option value="unassigned">利用者未設定</option></select></div><p id="txShown" class="pdf-note"></p><div id="txList"></div><div class="toolbar"><button type="button" class="secondary" id="addTx">＋ 明細を手動追加</button><button type="button" class="primary" id="saveTx">利用一覧を保存</button></div><p class="pdf-note">画像スキャンPDF、暗号化PDF、特殊レイアウトは読み取れない場合があります。抽出結果は必ず照合してください。</p></section>
 <section class="card">
     <h2>データのバックアップ</h2>
-    <p class="note">全月のデータをバックアップします。旧形式の集計月がないカード明細は、復元時に上部で選んだ集計月へ追加します。同じ明細は既存データを優先し、上書きしません。</p><p class="note" id="backupCounts" aria-live="polite"></p><p class="note">データはこのiPhoneのブラウザ内に保存されます。機種変更やブラウザのデータ消去に備え、定期的にバックアップを保存してください。自動で銀行・カード口座へ接続する機能や、家族間の同期はありません。</p>
+    <p class="note">全月のデータをバックアップします。旧形式の集計月がないカード明細は、復元時に上部で選んだ集計月へ追加します。同じ明細・登録済みの共同口座の月は既存データを優先し、上書きしません。</p><p class="note" id="backupCounts" aria-live="polite"></p><p class="note">データはこのiPhoneのブラウザ内に保存されます。機種変更やブラウザのデータ消去に備え、定期的にバックアップを保存してください。自動で銀行・カード口座へ接続する機能や、家族間の同期はありません。</p>
     <div class="toolbar"><button class="secondary" id="exportBtn">バックアップを書き出す</button><button class="secondary" id="importBtn">バックアップを読み込む</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><button class="subtle" id="undoRestore" type="button" style="width:100%;margin-top:10px" hidden>直前の復元・PDF登録を取り消す</button><p class="note" id="backupStatus" aria-live="polite"></p>
     <p class="note" style="margin-top:12px">このアプリは手入力用です。銀行の正式な引き落とし確定額ではなく、登録した予定の合計を表示します。</p>
   </section>
@@ -88,13 +104,13 @@ main{padding-top:18px}.monthbar{border-radius:20px;border-color:var(--line);box-
 <script>
 (()=> {
 'use strict';
-const KEY='shiharai-manager-v1';
+const KEY='shiharai-manager-v1', JKEY='shiharai-joint-account-v1';
 const CATS=['カード','住宅・家賃','光熱費','通信費','保険','ローン','サブスク','食費','交通費','税金','その他'];
 const $=id=>document.getElementById(id);
 const now=new Date();
 const thisMonth=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
 $('month').value=thisMonth;
-let entries=[], editId=null;
+let entries=[], editId=null, jointAccount={}, jointSaveFailed=false;
 const yen=n=>'¥'+Math.round(n).toLocaleString('ja-JP');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
 function monthShift(m,delta){const [y,mo]=m.split('-').map(Number);const d=new Date(y,mo-1+delta,1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
@@ -108,40 +124,134 @@ function setupSelects(){
   $('filterCat').innerHTML='<option value="all">すべてのカテゴリ</option>'+CATS.map(c=>`<option value="${c}">${c}</option>`).join('');
 }
 function monthEntries(){return entries.filter(e=>e.month===$('month').value)}
+function jointEligible(e){return typeof e.joint==='boolean'?e.joint:!!e.recurring&&e.category!=='カード'}
 function render(){
  const all=monthEntries(), total=all.reduce((s,e)=>s+e.amount,0), paid=all.filter(e=>e.paid).reduce((s,e)=>s+e.amount,0);
  $('total').textContent=yen(total);$('count').textContent=all.length+'件';$('paid').textContent=yen(paid);
  const cat=$('filterCat').value,status=$('filterStatus').value;
  const shown=all.filter(e=>(cat==='all'||e.category===cat)&&(status==='all'||(status==='paid'?e.paid:!e.paid))).sort((a,b)=>a.day-b.day||a.name.localeCompare(b.name,'ja'));
- $('items').innerHTML=shown.length?shown.map(e=>`<div class="item"><div class="itemmain"><div class="itemname">${escapeHtml(e.name)}</div><div class="meta"><span class="tag">${escapeHtml(e.category)}</span><span>${e.day}日</span><span>${e.recurring?'毎月固定費':'単月'}</span><span>${e.paid?'支払い済み':'未払い'}</span></div></div><div class="itemright"><div class="money">${yen(e.amount)}</div><div class="actions"><button class="secondary" data-act="toggle" data-id="${escapeHtml(e.id)}">${e.paid?'未払いに戻す':'支払い済み'}</button><button class="subtle" data-act="edit" data-id="${escapeHtml(e.id)}">編集</button><button class="danger" data-act="delete" data-id="${escapeHtml(e.id)}">削除</button></div></div></div>`).join(''):'<div class="empty">この月の明細はまだありません。上から追加してね。</div>';
+ $('items').innerHTML=shown.length?shown.map(e=>`<div class="item"><div class="itemmain"><div class="itemname">${escapeHtml(e.name)}</div><div class="meta"><span class="tag">${escapeHtml(e.category)}</span><span>${e.day}日</span><span>${e.recurring?'毎月固定費':'単月'}</span>${jointEligible(e)?'<span class="tag">共同口座</span>':''}<span>${e.paid?'支払い済み':'未払い'}</span></div></div><div class="itemright"><div class="money">${yen(e.amount)}</div><div class="actions"><button class="secondary" data-act="toggle" data-id="${escapeHtml(e.id)}">${e.paid?'未払いに戻す':'支払い済み'}</button><button class="subtle" data-act="edit" data-id="${escapeHtml(e.id)}">編集</button><button class="danger" data-act="delete" data-id="${escapeHtml(e.id)}">削除</button></div></div></div>`).join(''):'<div class="empty">この月の明細はまだありません。上から追加してね。</div>';
  if(window.shiharaiCardState)updateBackupCounts();
+ renderJointSummary();
  const cats=CATS.map(c=>({c,v:all.filter(e=>e.category===c).reduce((s,e)=>s+e.amount,0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
  $('breakdown').innerHTML=cats.length?cats.map(x=>`<div class="categoryrow"><div class="cathead"><span>${escapeHtml(x.c)}</span><strong>${yen(x.v)}</strong></div><div class="track"><div class="fill" style="width:${total?x.v/total*100:0}%"></div></div><div class="pct">${total?(x.v/total*100).toFixed(1):'0.0'}% ・ ${all.filter(e=>e.category===x.c).length}件</div></div>`).join(''):'<div class="empty">登録すると自動で内訳が表示されます。</div>';
 }
-function resetForm(){editId=null;$('entryForm').reset();$('day').value=27;$('formTitle').textContent='＋ 引き落としを追加';$('submitBtn').textContent='登録する';$('cancelEdit').style.display='none'}
+function defaultJoint(){if(!editId)$('useJoint').checked=$('kind').value==='recurring'&&$('category').value!=='カード'}
+$('category').addEventListener('change',defaultJoint);$('kind').addEventListener('change',defaultJoint);
+function resetForm(){editId=null;$('entryForm').reset();defaultJoint();$('day').value=27;$('formTitle').textContent='＋ 引き落としを追加';$('submitBtn').textContent='登録する';$('cancelEdit').style.display='none'}
 $('entryForm').addEventListener('submit',ev=>{
  ev.preventDefault();const name=$('name').value.trim(),amount=Number($('amount').value),day=Number($('day').value),month=$('month').value;
  if(!name||!Number.isSafeInteger(amount)||amount<1||amount>999999999||!Number.isInteger(day)||day<1||day>31||!/^\d{4}-\d{2}$/.test(month)){notify('項目名・金額・日付を確認してください');return}
- const category=$('category').value,recurring=$('kind').value==='recurring',paid=$('isPaid').checked;
- if(editId){const old=entries.find(e=>e.id===editId);if(old){Object.assign(old,{name,amount,day,category,paid});}save();resetForm();render();notify('明細を更新しました');return}
+ const category=$('category').value,recurring=$('kind').value==='recurring',paid=$('isPaid').checked,joint=$('useJoint').checked;
+ if(joint&&category==='カード'&&!confirm('カード請求を共同口座の固定費に含めますか？家族利用のクレカ明細と重複しないことを確認してください。'))return;
+ if(editId){const old=entries.find(e=>e.id===editId);if(old){Object.assign(old,{name,amount,day,category,paid,joint});}save();resetForm();render();notify('明細を更新しました');return}
  if(recurring){
    // A recurring series gets its own series ID so future instances can be managed separately.
    const seriesId=uid();
-   for(let i=0;i<24;i++){const m=monthShift(month,i);if(!entries.some(e=>e.seriesId===seriesId&&e.month===m))entries.push({id:uid(),seriesId,name,amount,day,category,month:m,paid:i===0?paid:false,recurring:true})}
- } else entries.push({id:uid(),name,amount,day,category,month,paid,recurring:false});
+   for(let i=0;i<24;i++){const m=monthShift(month,i);if(!entries.some(e=>e.seriesId===seriesId&&e.month===m))entries.push({id:uid(),seriesId,name,amount,day,category,month:m,paid:i===0?paid:false,recurring:true,joint})}
+ } else entries.push({id:uid(),name,amount,day,category,month,paid,recurring:false,joint});
  save();resetForm();render();notify(recurring?'固定費を24か月分登録しました':'明細を登録しました');
 });
 $('cancelEdit').addEventListener('click',resetForm);
 $('items').addEventListener('click',ev=>{
  const b=ev.target.closest('button[data-act]');if(!b)return;const e=entries.find(x=>x.id===b.dataset.id);if(!e)return;
  if(b.dataset.act==='toggle'){e.paid=!e.paid;save();render();return}
- if(b.dataset.act==='edit'){editId=e.id;$('name').value=e.name;$('amount').value=e.amount;$('category').value=e.category;$('day').value=e.day;$('kind').value=e.recurring?'recurring':'once';$('isPaid').checked=e.paid;$('formTitle').textContent='明細を編集';$('submitBtn').textContent='変更を保存';$('cancelEdit').style.display='block';window.scrollTo({top:0,behavior:'smooth'});return}
+ if(b.dataset.act==='edit'){editId=e.id;$('name').value=e.name;$('amount').value=e.amount;$('category').value=e.category;$('day').value=e.day;$('kind').value=e.recurring?'recurring':'once';$('isPaid').checked=e.paid;$('useJoint').checked=jointEligible(e);$('formTitle').textContent='明細を編集';$('submitBtn').textContent='変更を保存';$('cancelEdit').style.display='block';window.scrollTo({top:0,behavior:'smooth'});return}
  if(b.dataset.act==='delete'&&confirm(`「${e.name}」を削除しますか？${e.recurring?'\\nこの月の明細のみ削除します。':''}`)){entries=entries.filter(x=>x.id!==e.id);save();render();notify('削除しました')}
 });
-$('month').addEventListener('change',render);$('filterCat').addEventListener('change',render);$('filterStatus').addEventListener('change',render);
-const BACKUP_KEYS={entries:KEY,cardTransactions:'shiharai-card-transactions-v1',cardRatio:'shiharai-card-ratio-v1',cardLabels:'shiharai-card-labels-v1',personNames:'shiharai-person-names-v1'};
+$('month').addEventListener('change',()=>{resetForm();renderJointInputs();render()});$('filterCat').addEventListener('change',render);$('filterStatus').addEventListener('change',render);
+const BACKUP_KEYS={entries:KEY,cardTransactions:'shiharai-card-transactions-v1',cardRatio:'shiharai-card-ratio-v1',cardLabels:'shiharai-card-labels-v1',personNames:'shiharai-person-names-v1',jointAccount:JKEY};
 const UNDO_KEY='shiharai-manager-before-restore-v1';
 function validMonth(v){return typeof v==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(v)}
+function validJointAmount(n,signed=false){return n===null||Number.isSafeInteger(n)&&n>= (signed?-999999999:0)&&n<=999999999}
+function validJointData(data){
+ return !!data&&typeof data==='object'&&!Array.isArray(data)&&Object.entries(data).every(([m,r])=>validMonth(m)&&r&&typeof r==='object'&&validJointAmount(r.balance,true)&&typeof r.familyPaid==='boolean'&&Array.isArray(r.incomes)&&new Set(r.incomes.map(x=>x&&x.id)).size===r.incomes.length&&r.incomes.every(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&x.name.length<=80&&validJointAmount(x.amount)&&typeof x.received==='boolean'));
+}
+function readJoint(){
+ try{const raw=localStorage.getItem(JKEY);if(raw!==null){const parsed=JSON.parse(raw);if(!validJointData(parsed))throw Error('joint data');jointAccount=parsed;}}catch(e){$('jointStatus').textContent='共同口座データを読み込めませんでした。バックアップを確認してください。';jointSaveFailed=true}
+}
+function jointMonth(){const m=$('month').value;return jointAccount[m]||{balance:null,incomes:[],familyPaid:false}}
+function jointEditable(){const m=$('month').value;if(!validMonth(m)){notify('集計月を選択してください');return null}if(!jointAccount[m])jointAccount[m]={balance:null,incomes:[],familyPaid:false};return jointAccount[m]}
+function saveJoint(){
+ try{localStorage.setItem(JKEY,JSON.stringify(jointAccount));jointSaveFailed=false;$('jointStatus').textContent='';}
+ catch(e){jointSaveFailed=true;$('jointStatus').textContent='共同口座データを保存できません。空き容量を確認し、バックアップを保存してください。'}
+ if(window.shiharaiCardState)updateBackupCounts();renderJointSummary();
+}
+function renderJointSources(){
+ const people=window.shiharaiCardState?.get().personNames||{};
+ const sources=[...new Set([people.me,people.wife,...Object.values(jointAccount).flatMap(x=>x.incomes.map(i=>i.name.trim()))].filter(Boolean))];
+ const html=sources.map(n=>`<option value="${escapeHtml(n)}"></option>`).join('');
+ if($('jointSources').innerHTML!==html)$('jointSources').innerHTML=html;
+}
+function renderJointInputs(){
+ const r=jointMonth(),disabled=!validMonth($('month').value);
+ $('jointBalance').disabled=disabled;$('jointFamilyPaid').disabled=disabled;$('jointAddIncome').disabled=disabled;
+ $('jointBalance').value=r.balance===null?'':String(r.balance);$('jointBalance').classList.remove('joint-invalid');$('jointFamilyPaid').checked=r.familyPaid;
+ $('jointIncomes').innerHTML=r.incomes.map((x,i)=>`<div class="joint-income-row" data-joint-id="${escapeHtml(x.id)}"><div><label for="jointSource${i}">収入源</label><input id="jointSource${i}" data-field="name" list="jointSources" maxlength="80" placeholder="給与など" value="${escapeHtml(x.name)}"></div><div><label for="jointAmount${i}">金額（円）</label><input id="jointAmount${i}" data-field="amount" type="number" min="0" max="999999999" step="1" inputmode="numeric" placeholder="0" value="${x.amount===null?'':x.amount}"></div><div class="joint-income-foot"><label class="checkrow"><input type="checkbox" data-field="received" ${x.received?'checked':''}> 入金済み（残高に含む）</label><button type="button" class="danger" data-joint-remove>削除</button></div></div>`).join('')||'<p class="note">収入は未登録です。</p>';
+ renderJointSources();
+}
+function renderJointSummary(){
+ const r=jointMonth(),m=$('month').value,card=window.shiharaiCardState?.get(),people=card?.personNames||{me:'利用者1',wife:'利用者2'};
+ const rows=card?.cardTransactions?.filter(x=>x.month===m)||[],family=rows.filter(x=>x.who==='family').reduce((a,x)=>a+(Number(x.amount)||0),0);
+ const unassigned=rows.filter(x=>!['me','wife','family'].includes(x.who)),review=rows.filter(x=>x.status==='review'),legacyCount=card?.cardTransactions?.filter(x=>!validMonth(x.month)).length||0;
+ const fixed=monthEntries().filter(e=>!e.paid&&jointEligible(e)).reduce((a,x)=>a+x.amount,0);
+ const incomeTotal=r.incomes.reduce((a,x)=>a+(x.amount||0),0),pending=r.incomes.filter(x=>!x.received).reduce((a,x)=>a+(x.amount||0),0),due=r.familyPaid?0:family;
+ const ready=r.balance!==null,afterFixed=ready?r.balance+pending-fixed:0,afterFamily=afterFixed-due,shortage=Math.max(0,-afterFamily);
+ const rawMe=$('meRatio').value,rawWife=$('wifeRatio').value,me=Number(rawMe),wife=Number(rawWife);
+ const ratioOK=rawMe!==''&&rawWife!==''&&Number.isFinite(me)&&Number.isFinite(wife)&&me>=0&&wife>=0&&me<=100&&wife<=100&&me+wife===100;
+ const incomplete=r.incomes.some(x=>!x.name.trim()||x.amount===null),provisional=incomplete||unassigned.length||review.length||legacyCount||jointSaveFailed||rows.some(x=>!Number.isSafeInteger(x.amount));
+ const share=ratioOK?Math.round(shortage*me/100):0;
+ const line=(label,value,divider=false)=>`<div${divider?' class="joint-divider"':''}><dt>${label}</dt><dd>${value}</dd></div>`;
+ const money=n=>ready?yen(n):'未入力';
+ const person=(name,percent,amount)=>`<div class="joint-person"><span>${escapeHtml(name)}</span><small>${ratioOK?percent+'%':'割合未確定'}</small><b>${!ready?'—':ratioOK||shortage===0?yen(amount):'未確定'}</b></div>`;
+ $('jointSummary').innerHTML=`<div class="joint-calc"><dl>
+ ${line('現在の残高',money(r.balance))}
+ ${line('今月の収入合計',yen(incomeTotal))}
+ ${line('うち、未入金の収入','＋'+yen(pending))}
+ ${line('未払いの固定費（共同口座）','−'+yen(fixed))}
+ ${line('固定費を差し引いた残高',money(afterFixed),true)}
+ ${line('家族利用分（未払い）',yen(due)+(r.familyPaid?'（支払済）':''))}
+ ${line('支払い後の残高（追加入金前）',money(afterFamily),true)}
+ </dl></div>
+ <div class="joint-result ${ready&&shortage>0?'short':''}"><span>${!ready?'現在の残高を入力してください':shortage>0?'共同口座の不足額'+(provisional?'（暫定）':''):'支払い後に残る額'+(provisional?'（暫定）':'')}</span><b>${!ready?'—':yen(shortage>0?shortage:afterFamily)}</b></div>
+ <h3 class="joint-section-title">共同口座への追加入金額${ready&&provisional?'（暫定）':''}</h3>
+ <div class="joint-people">${person(people.me,me,share)}${person(people.wife,wife,shortage-share)}</div>
+ <a class="joint-link" href="#cardPdfSection">負担割合の設定</a>
+ ${ready&&!ratioOK?'<p class="split-warning">2人の負担割合の合計を100%にしてください。</p>':''}
+ ${incomplete?'<p class="split-warning">未入力の収入があります。収入源・金額を確認してください。</p>':''}
+ ${unassigned.length?`<p class="split-warning">利用者未設定のカード明細 ${unassigned.length}件（${yen(unassigned.reduce((a,x)=>a+(Number(x.amount)||0),0))}）は家族利用分に含まれていません。</p>`:''}
+ ${review.length?`<p class="split-warning">要確認のカード明細が ${review.length}件あります。確定前に明細を確認してください。</p>`:''}
+ ${legacyCount?`<p class="split-warning">集計月が未設定の旧明細が ${legacyCount}件あります。下のクレカ利用額の内訳から集計月を指定してください。</p>`:''}
+ ${rows.some(x=>!Number.isSafeInteger(x.amount))?'<p class="split-warning">カード明細に不正な金額があります。確認してください。</p>':''}`;
+ renderJointSources();
+}
+function editJointAmount(input,signed,apply){
+ const raw=input.value,n=raw===''?null:Number(raw);
+ const ok=!(input.validity&&input.validity.badInput)&&validJointAmount(n,signed);
+ input.classList.toggle('joint-invalid',!ok);
+ // Clear invalid amounts to mark the data as incomplete rather than calculate from an old value.
+ apply(ok?n:null);
+ if(!ok){$('jointStatus').textContent='1円単位の有効な金額を入力してください。'}
+}
+$('jointBalance').addEventListener('input',e=>{const r=jointEditable();if(r)editJointAmount(e.target,true,n=>{r.balance=n;saveJoint()})});
+$('jointFamilyPaid').addEventListener('change',()=>{const r=jointEditable();if(r){r.familyPaid=$('jointFamilyPaid').checked;saveJoint()}});
+$('jointAddIncome').addEventListener('click',()=>{const r=jointEditable();if(r){r.incomes.push({id:uid(),name:'',amount:null,received:false});saveJoint();renderJointInputs()}});
+function handleJointIncome(e){
+ const field=e.target.dataset.field,row=e.target.closest('[data-joint-id]');
+ if(!field||!row)return;
+ const r=jointEditable(),x=r?.incomes.find(i=>i.id===row.dataset.jointId);if(!x)return;
+ if(field==='amount')editJointAmount(e.target,false,n=>{x.amount=n;saveJoint()});
+ else if(field==='name'){x.name=e.target.value.slice(0,80);saveJoint()}
+ else if(field==='received'){x.received=e.target.checked;saveJoint()}
+}
+$('jointIncomes').addEventListener('input',handleJointIncome);
+$('jointIncomes').addEventListener('change',handleJointIncome);
+$('jointIncomes').addEventListener('click',e=>{
+ const button=e.target.closest('[data-joint-remove]');if(!button)return;
+ const row=button.closest('[data-joint-id]'),r=jointEditable();if(!row||!r)return;
+ if(!confirm('この月の収入源を削除しますか？'))return;
+ r.incomes=r.incomes.filter(x=>x.id!==row.dataset.jointId);saveJoint();renderJointInputs();
+});
 function validCard(x){return x&&typeof x==='object'&&typeof x.name==='string'&&Number.isSafeInteger(x.amount)&&(!x.month||validMonth(x.month))&&(x.id===undefined||x.id===''||typeof x.id==='string')}
 function validRatio(x){return x&&typeof x==='object'&&Number.isFinite(x.me)&&Number.isFinite(x.wife)&&x.me>=0&&x.wife>=0&&x.me<=100&&x.wife<=100&&Math.abs(x.me+x.wife-100)<1e-8}
 function validPeople(x){return x&&typeof x==='object'&&!Array.isArray(x)&&['me','wife','pdfMe','pdfWife','pdfMeSuffix','pdfWifeSuffix'].every(k=>x[k]===undefined||typeof x[k]==='string')}
@@ -171,16 +281,16 @@ function createImportRows(incoming,current,target){
 }
 function snapshot(){
  const card=window.shiharaiCardState.get();
- return {format:'shiharai-manager-backup',version:2,exportedAt:new Date().toISOString(),selectedMonth:$('month').value,entries:entries.map(x=>({...x})),...card};
+ return {format:'shiharai-manager-backup',version:3,exportedAt:new Date().toISOString(),selectedMonth:$('month').value,entries:entries.map(x=>({...x})),jointAccount:JSON.parse(JSON.stringify(jointAccount)),...card};
 }
 function backupStatus(msg){$('backupStatus').textContent=msg;notify(msg)}
 function updateBackupCounts(){
  if(!window.shiharaiCardState)return;
- const d=snapshot(),months=new Set([...d.entries,...d.cardTransactions].map(x=>x.month).filter(validMonth));
- $('backupCounts').textContent=`保存対象（全月）：引き落とし ${d.entries.length}件・カード明細 ${d.cardTransactions.length}件・集計月 ${months.size}か月`;
+ const d=snapshot(),months=new Set([...d.entries,...d.cardTransactions].map(x=>x.month).filter(validMonth).concat(Object.keys(d.jointAccount)));
+ $('backupCounts').textContent=`保存対象（全月）：引き落とし ${d.entries.length}件・カード明細 ${d.cardTransactions.length}件・共同口座 ${Object.keys(d.jointAccount).length}か月・集計月 ${months.size}か月`;
  try{$('undoRestore').hidden=!localStorage.getItem(UNDO_KEY)}catch(e){$('undoRestore').hidden=true}
 }
-window.shiharaiBackupChanged=updateBackupCounts;
+window.shiharaiBackupChanged=()=>{updateBackupCounts();renderJointSummary()};
 function writeSnapshot(d,undo){
  // Before import, persist a full pre-restore snapshot, including current unsaved edits.
  const priorUndo=localStorage.getItem(UNDO_KEY);const prior={};for(const [field,key] of Object.entries(BACKUP_KEYS))prior[key]=localStorage.getItem(key);
@@ -190,6 +300,7 @@ function writeSnapshot(d,undo){
  }
  try{
   for(const [field,key] of Object.entries(BACKUP_KEYS)){
+   if(field==='jointAccount'&&d[field]===undefined)continue;
    const val=JSON.stringify(d[field]);localStorage.setItem(key,val);
    if(localStorage.getItem(key)!==val)throw Error('write verification');
   }
@@ -200,14 +311,14 @@ function writeSnapshot(d,undo){
  }
 }
 function applySnapshot(d){
- entries=d.entries.map(x=>({...x}));resetForm();window.shiharaiCardState.set(d);render();updateBackupCounts();
+ entries=d.entries.map(x=>({...x}));if(d.jointAccount!==undefined){jointAccount=JSON.parse(JSON.stringify(d.jointAccount));jointSaveFailed=false;$('jointStatus').textContent=''}resetForm();renderJointInputs();window.shiharaiCardState.set(d);render();updateBackupCounts();
 }
 $('exportBtn').addEventListener('click',()=>{
  try{
   const d=snapshot();
   const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`引き落とし管理_backup_${thisMonth}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
-  backupStatus(`書き出し：引き落とし ${d.entries.length}件、カード明細 ${d.cardTransactions.length}件（全月）。ファイルを保存してください。`);
+  backupStatus(`書き出し：引き落とし ${d.entries.length}件、カード明細 ${d.cardTransactions.length}件・共同口座 ${Object.keys(d.jointAccount).length}か月（全月）。ファイルを保存してください。`);
  }catch(e){backupStatus('バックアップを作成できませんでした。保存データを変更していません。')}
 });
 $('importBtn').addEventListener('click',()=>$('importFile').click());
@@ -218,6 +329,7 @@ $('importFile').addEventListener('change',async ev=>{
   if(!d||typeof d!=='object'||(!Array.isArray(d.entries)&&!Array.isArray(d.cardTransactions)))throw Error('invalid format');
   if(d.entries!==undefined&&(!Array.isArray(d.entries)||!d.entries.every(validEntry)))throw Error('invalid entries');
   if(d.cardTransactions!==undefined&&(!Array.isArray(d.cardTransactions)||!d.cardTransactions.every(validCard)))throw Error('invalid cards');
+  if(d.jointAccount!==undefined&&!validJointData(d.jointAccount))throw Error('invalid joint data');
   if(d.cardRatio!==undefined&&!validRatio(d.cardRatio))throw Error('invalid ratio');
   if(d.cardLabels!==undefined&&(!Array.isArray(d.cardLabels)||!d.cardLabels.every(x=>typeof x==='string')))throw Error('invalid labels');
   if(d.personNames!==undefined&&!validPeople(d.personNames))throw Error('invalid names');
@@ -227,10 +339,12 @@ $('importFile').addEventListener('change',async ev=>{
   const mapped=createImportRows(incoming,before.cardTransactions,target);
   const regular=new Map(before.entries.map(x=>[x.id,x]));let regularAdded=0;
   for(const x of d.entries||[]){if(!regular.has(x.id)){regular.set(x.id,x);regularAdded++}}
-  const next={...before,entries:[...regular.values()],cardTransactions:mapped.rows,cardLabels:[...new Set([...before.cardLabels,...(d.cardLabels||[]),...mapped.rows.map(x=>x.card).filter(Boolean)])],cardRatio:d.cardRatio||before.cardRatio,personNames:{...before.personNames,...(d.personNames||{})}};
-  if(!confirm(`バックアップ：引き落とし ${(d.entries||[]).length}件、カード明細 ${incoming.length}件\n${legacyCount?`集計月がない ${legacyCount}件は「${target}」へ復元します。違う場合はキャンセルして集計月を選び直してください。\n`:''}追加：引き落とし ${regularAdded}件、カード明細 ${mapped.added}件\n既存と一致：カード明細 ${mapped.matchedCount}件（既存の分類を維持）\n復元後（全月）：引き落とし ${next.entries.length}件、カード明細 ${next.cardTransactions.length}件\n既存明細は削除しません。${d.cardRatio||d.personNames?'バックアップに含まれる負担割合・利用者設定は更新します。':''}\n復元しますか？`))return;
+  const mergedJoint={...(d.jointAccount||{}),...before.jointAccount};
+  const jointAdded=Object.keys(mergedJoint).length-Object.keys(before.jointAccount).length,jointMatched=Object.keys(d.jointAccount||{}).length-jointAdded;
+  const next={...before,jointAccount:mergedJoint,entries:[...regular.values()],cardTransactions:mapped.rows,cardLabels:[...new Set([...before.cardLabels,...(d.cardLabels||[]),...mapped.rows.map(x=>x.card).filter(Boolean)])],cardRatio:d.cardRatio||before.cardRatio,personNames:{...before.personNames,...(d.personNames||{})}};
+  if(!confirm(`バックアップ：引き落とし ${(d.entries||[]).length}件、カード明細 ${incoming.length}件\n${legacyCount?`集計月がない ${legacyCount}件は「${target}」へ復元します。違う場合はキャンセルして集計月を選び直してください。\n`:''}追加：引き落とし ${regularAdded}件、カード明細 ${mapped.added}件\n既存と一致：カード明細 ${mapped.matchedCount}件（既存の分類を維持）\n復元後（全月）：引き落とし ${next.entries.length}件、カード明細 ${next.cardTransactions.length}件\n共同口座：追加 ${jointAdded}か月・既存優先 ${jointMatched}か月\n既存明細は削除しません。${d.cardRatio||d.personNames?'バックアップに含まれる負担割合・利用者設定は更新します。':''}\n復元しますか？`))return;
   writeSnapshot(next,before);applySnapshot(next);
-  backupStatus(`復元完了：引き落とし ${next.entries.length}件、カード明細 ${next.cardTransactions.length}件（全月）。${legacyCount?`旧形式は ${target} に復元しました。`:''}`);
+  backupStatus(`復元完了：引き落とし ${next.entries.length}件、カード明細 ${next.cardTransactions.length}件・共同口座 ${Object.keys(next.jointAccount).length}か月（全月）。${legacyCount?`旧形式は ${target} に復元しました。`:''}`);
  }catch(e){backupStatus(e.message==='rollback failure'?'復元に失敗しました。直前の復元・PDF登録を取り消す機能、または元のバックアップを使用してください。':'復元できませんでした。ファイルの形式・空き容量を確認してください。既存データを削除しないように処理しました。')}
  finally{ev.target.value='';updateBackupCounts()}
 });
@@ -242,7 +356,7 @@ $('undoRestore').addEventListener('click',()=>{
   const before=snapshot();writeSnapshot(prev,before);applySnapshot(prev);backupStatus(`復元を取り消しました：引き落とし ${prev.entries.length}件、カード明細 ${prev.cardTransactions.length}件`);
  }catch(e){backupStatus('取り消しに失敗しました。元のバックアップを保管してください。')}
 });
-window.shiharaiImportSnapshot=snapshot;window.shiharaiImportCommit=(next,before)=>{writeSnapshot(next,before);applySnapshot(next)};setupSelects();read();render();
+window.shiharaiImportSnapshot=snapshot;window.shiharaiImportCommit=(next,before)=>{writeSnapshot(next,before);applySnapshot(next)};setupSelects();read();readJoint();defaultJoint();renderJointInputs();render();
 })();
 </script>
 <script>
@@ -282,7 +396,7 @@ function calc(){
  function personCard(name,personal,share,percentage){
   const ready=ok||family===0;
   return `<div class="person-total">
-   <div class="person-total-head"><small>${esc(name)}の支払い額</small><strong>${ready?yen(personal+share):'未確定'}</strong></div>
+   <div class="person-total-head"><small>${esc(name)}のクレカ負担額</small><strong>${ready?yen(personal+share):'未確定'}</strong></div>
    <dl class="person-split">
     <div><dt>個人利用分</dt><dd>${yen(personal)}</dd></div>
     <div><dt>家族利用の負担分${ok?'（'+percentage+'%）':''}</dt><dd>${ok?yen(share):family===0?yen(0):'未確定'}</dd></div>
