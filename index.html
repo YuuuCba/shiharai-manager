@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#173f38">
+<meta name="theme-color" content="#a64e78">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="引き落とし管理">
@@ -23,15 +23,35 @@ input,select,textarea,button{font:inherit}input,select{width:100%;min-height:44p
 @media(max-width:420px){main{padding:13px 11px 30px}.card{padding:14px}.total{font-size:29px}.formgrid{gap:9px}.itemright .money{font-size:14px}}
 .month-bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding:12px 2px 0;border-bottom:1px solid var(--line)}.month-bar-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}.month-bar-value{font-size:10px;color:var(--muted);white-space:nowrap}.month-bar{width:min(34px,70%);min-height:3px;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,#76b69e,#246b59)}.month-bar-label{font-size:10px;color:var(--muted)}header{background:linear-gradient(135deg,#173f38,#286e5d 70%,#4b9279)}.summary{background:linear-gradient(135deg,#1d6254,#347f6b)}.card{box-shadow:0 8px 26px #173f380a;border-color:#e7eee9}.primary{background:linear-gradient(135deg,#1d6254,#347f6b)}.monthbar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow)}
 </style>
-<style>.person-totals{display:grid;grid-template-columns:1fr 1fr;gap:9px}.person-total{background:#eef5f1;border-radius:13px;padding:12px}.person-total small{display:block;color:#60736a;font-size:11px}.person-total strong{display:block;font-size:20px;margin-top:4px}.txrow{border:1px solid var(--line);border-radius:13px;padding:11px;margin:9px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.txrow .wide{grid-column:1/-1}.txrow label{font-size:11px;color:var(--muted);display:block;margin-bottom:4px}.txrow input,.txrow select{min-height:38px;font-size:13px}.txrow .txremove{grid-column:1/-1;justify-self:end;min-height:30px;padding:4px 10px}.review-badge{display:inline-block;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;background:#fff0cf;color:#805400}.ok-badge{display:inline-block;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;background:#e4f5e9;color:#23613a}.ratio-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pdf-note{font-size:12px;color:var(--muted);line-height:1.65}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script></head>
+<style>.person-totals{display:grid;grid-template-columns:1fr 1fr;gap:9px}.person-total{background:#eef5f1;border-radius:13px;padding:12px}.person-total small{display:block;color:#60736a;font-size:11px}.person-total strong{display:block;font-size:20px;margin-top:4px}.txrow{border:1px solid var(--line);border-radius:13px;padding:11px;margin:9px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.txrow .wide{grid-column:1/-1}.txrow label{font-size:11px;color:var(--muted);display:block;margin-bottom:4px}.txrow input,.txrow select{min-height:38px;font-size:13px}.txrow .txremove{grid-column:1/-1;justify-self:end;min-height:30px;padding:4px 10px}.review-badge{display:inline-block;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;background:#fff0cf;color:#805400}.ok-badge{display:inline-block;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;background:#e4f5e9;color:#23613a}.ratio-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pdf-note{font-size:12px;color:var(--muted);line-height:1.65}
+.person-totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 10px}
+.person-total{background:#f0f6f2;border:1px solid #dce9e1;border-radius:16px;padding:14px;min-width:0}
+.person-total-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid #d9e6de}
+.person-total-head small{font-size:13px;font-weight:650;color:#315c4f;overflow-wrap:anywhere;flex:1}
+.person-total-head strong{font-size:24px;line-height:1.1;color:#173f38;letter-spacing:-.035em;white-space:nowrap;margin:0;font-variant-numeric:tabular-nums}
+.person-split{margin:10px 0 0;display:grid;gap:8px}
+.person-split>div,.usage-summary>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.person-split dt,.usage-summary span{font-size:12px;color:#60736a;overflow-wrap:anywhere}
+.person-split dd,.usage-summary b{font-size:14px;font-weight:700;color:#182622;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.usage-summary{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:7px;margin-top:10px}
+.split-warning{color:#805400;background:#fff0cf;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6}
+@media(max-width:580px){.person-totals{grid-template-columns:1fr}.person-total-head strong{font-size:25px}}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><style>
+:root{--bg:#fff6f8;--card:#fff;--ink:#49313e;--muted:#806777;--line:#f0dce5;--green:#a64e78;--green2:#fce7ef;--red:#a13754;--shadow:0 6px 24px #a64e7810}
+body{background:linear-gradient(180deg,#fff0f5 0,#fff9f5 340px,#fff6f8 100%);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+header{position:relative;overflow:hidden;background:linear-gradient(125deg,#a64e78,#c56c92 60%,#d98fa8);padding:25px 22px 28px;border-radius:0 0 32px 32px}header:after{content:"♡";position:absolute;right:18px;top:-15px;font-size:128px;line-height:1;color:#ffffff22;transform:rotate(13deg);pointer-events:none}header .eyebrow{letter-spacing:.16em;font-size:10px;font-weight:700}header h1{font-size:25px;letter-spacing:.025em}header p{font-size:12px}.header-mark{display:inline-flex;align-items:center;justify-content:center;width:35px;height:35px;border-radius:13px;background:#ffffff29;margin-bottom:10px;font-size:22px}
+main{padding-top:18px}.monthbar{border-radius:20px;border-color:var(--line);box-shadow:var(--shadow)}.monthbar label{font-weight:650}.summary{background:linear-gradient(130deg,#a64e78,#c16c91);border-radius:24px;padding:20px}.stat{border-radius:15px;background:#ffffff24}.total{letter-spacing:-.03em}.card{border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}.card h2{font-size:16px;display:flex;align-items:center;gap:8px;color:#684054}.card h2:before{content:"";width:9px;height:9px;border-radius:4px;background:#e6a5bd;transform:rotate(45deg);flex:none}.card h2#formTitle:before{display:none}input,select{border-color:#ead5e0;border-radius:14px;background:#fffdfd}input:focus,select:focus{outline:2px solid #e8b4c9;outline-offset:1px}.primary{background:linear-gradient(135deg,#a64e78,#bd658c);border-radius:15px}.secondary{background:#fce7ef;color:#8c4267}.subtle{background:#f6eef4;color:#765469}.tag{background:#fce7ef;color:#8c4267}.fill{background:linear-gradient(90deg,#e5a2b9,#ba7097)}.track{background:#f7e8ef}.month-bar{background:linear-gradient(180deg,#edb4c9,#a95b84)}.person-total{background:#fff0f5;border-color:#f2d7e2;border-radius:20px}.person-total:nth-child(2){background:#f3eefb;border-color:#e4d9f3}.person-total-head{border-color:#edd7e2}.person-total-head small,.person-total-head strong{color:#8b4166}.person-total:nth-child(2) .person-total-head small,.person-total:nth-child(2) .person-total-head strong{color:#70528e}.person-split dt,.usage-summary span{color:#806777}.person-split dd,.usage-summary b{color:#49313e}.usage-summary{background:#fffafc;border-radius:16px}.txrow{background:#fffafb;border-color:#f0dce5;border-radius:18px;padding:14px;gap:10px}.txrow input,.txrow select{font-size:16px;min-height:43px}.txrow label{font-size:11px;font-weight:600}.ok-badge{background:#e8f4ec;color:#38734e}.review-badge{background:#fff0d8;color:#8b5c24}.adjustment-badge{background:#eee6fa;color:#70528e;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:650;margin-left:6px}.pdf-note{line-height:1.75}#pdfStatus{white-space:pre-line;background:#fff5f9;border-radius:14px;padding:12px;margin:10px 0;overflow-wrap:anywhere}#pdfStatus:empty{display:none}.tx-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 6px}.tx-tools input{grid-column:1/-1}.tx-tools select{font-size:13px}.txrow .txremove{border-radius:10px}.toast{background:#684054}.split-warning{background:#fff0d8;color:#805400}
+@media(max-width:420px){main{padding:13px 11px 32px}.card{padding:15px}.summary{padding:18px}.person-total{padding:14px}}
+</style></head>
 <body>
-<header><div class="eyebrow">HOUSEHOLD FINANCE</div><h1>引き落とし管理</h1><p>今月いくら必要？を、ひと目で。</p></header>
+<header><div class="header-mark" aria-hidden="true">♡</div><div class="eyebrow">OUR LITTLE BUDGET</div><h1>引き落とし管理</h1><p>今月いくら必要？を、ひと目で。 · Ver.12</p></header>
 <main>
   <div class="monthbar"><label for="month">集計する月</label><input id="month" type="month"></div>
   <section class="summary">
     <div class="label">今月の引き落とし予定合計</div><div class="total" id="total">¥0</div>
     <div class="stats"><div class="stat"><small>登録件数</small><strong id="count">0件</strong></div><div class="stat"><small>支払い済み</small><strong id="paid">¥0</strong></div></div>
   </section>
+  <section class="card" id="paymentSummary"><h2>今月のクレカ支払い額（利用者別）</h2><p class="pdf-note">個人利用分＋家族利用の負担分。上の引き落とし予定合計とは別の集計です。</p><div id="legacyNotice" hidden></div><div id="topTxTotals"></div></section>
   <section class="card">
     <h2 id="formTitle">＋ 引き落としを追加</h2>
     <form id="entryForm">
@@ -56,12 +76,12 @@ input,select,textarea,button{font:inherit}input,select{width:100%;min-height:44p
     <h2>カテゴリ別内訳</h2><div id="breakdown"></div>
   </section>
   <section class="card" id="monthlyChart"><h2>月ごとのクレカ利用額</h2><p class="pdf-note">集計月ごとに保存された明細の合計です。</p><div id="monthBars" class="month-bars"></div></section>
-  <section class="card" id="peopleSettings"><h2>利用者の設定</h2><p class="pdf-note">ここで設定した名前が、明細の利用者表示や負担額の集計に反映されます。</p><div class="formgrid"><div class="field"><label for="personMe">利用者1の表示名</label><input id="personMe" maxlength="30" placeholder="例：自分"></div><div class="field"><label for="personWife">利用者2の表示名</label><input id="personWife" maxlength="30" placeholder="例：家族"></div></div><button type="button" class="primary" id="savePeople">表示名を保存</button><p class="pdf-note" id="peopleStatus" aria-live="polite"></p></section>
-  <section class="card" id="cardPdfSection"><h2>クレジットカード明細（PDF）</h2><p class="pdf-note">PDFの文字を端末内で読み取り、利用一覧の候補を作成します。結果は必ず確認・修正してください。</p><div class="field"><label for="cardName">カード名（登録・編集）</label><input id="cardName" placeholder="例：メインカード"></div><div class="toolbar"><button type="button" class="secondary" id="addCard">カードを登録</button></div><div id="cardRegistry" class="pdf-note"></div><div class="field"><label for="pdfCard">今回読み込むカード</label><select id="pdfCard"></select></div><div class="field"><label for="pdfFile">利用明細PDF</label><input id="pdfFile" type="file" accept="application/pdf,.pdf"></div><button class="primary" type="button" id="parsePdf">PDFを読み込む</button><div id="pdfStatus" class="pdf-note" aria-live="polite"></div><div class="ratio-fields"><div class="field"><label for="meRatio"><span id="meRatioLabel">利用者1</span>の負担割合（%）</label><input id="meRatio" type="number" min="0" max="100" value="50"></div><div class="field"><label for="wifeRatio"><span id="wifeRatioLabel">利用者2</span>の負担割合（%）</label><input id="wifeRatio" type="number" min="0" max="100" value="50"></div></div><p class="pdf-note">家族利用分をこの割合で分割。合計100%に設定してください。</p><div id="txTotals"></div><div id="txList"></div><div class="toolbar"><button type="button" class="secondary" id="addTx">＋ 明細を手動追加</button><button type="button" class="primary" id="saveTx">利用一覧を保存</button></div><p class="pdf-note">画像スキャンPDF、暗号化PDF、特殊レイアウトは読み取れない場合があります。抽出結果は必ず照合してください。</p></section>
+  <section class="card" id="peopleSettings"><h2>利用者の設定</h2><p class="pdf-note">ここで設定した名前が、明細の利用者表示や負担額の集計に反映されます。</p><div class="formgrid"><div class="field"><label for="personMe">利用者1の表示名</label><input id="personMe" maxlength="30" placeholder="例：自分"></div><div class="field"><label for="personWife">利用者2の表示名</label><input id="personWife" maxlength="30" placeholder="例：家族"></div></div><p class="pdf-note">PDF上の名前（漢字など）を登録すると、利用額合計の行より上の明細を自動で振り分けます。未入力なら表示名で照合します。</p><div class="formgrid"><div class="field"><label for="pdfNameMe">PDF上の利用者1の名前</label><input id="pdfNameMe" maxlength="40" placeholder="明細に記載の名前"></div><div class="field"><label for="pdfNameWife">PDF上の利用者2の名前</label><input id="pdfNameWife" maxlength="40" placeholder="明細に記載の名前"></div></div><p class="pdf-note">名前の読み取りが難しい場合は、カード番号の末尾5桁を任意で設定できます（この端末のみ）。</p><div class="formgrid"><div class="field"><label for="pdfSuffixMe">利用者1の末尾5桁</label><input id="pdfSuffixMe" inputmode="numeric" maxlength="5" placeholder="任意"></div><div class="field"><label for="pdfSuffixWife">利用者2の末尾5桁</label><input id="pdfSuffixWife" inputmode="numeric" maxlength="5" placeholder="任意"></div></div><button type="button" class="primary" id="savePeople">利用者設定を保存</button><p class="pdf-note" id="peopleStatus" aria-live="polite"></p></section>
+  <section class="card" id="cardPdfSection"><h2>クレジットカード明細（PDF）</h2><p class="pdf-note">アメックスの明細は日付・円金額をPDFの文字位置から取得し、支払い先は文字と画像で確認します。照合結果を確認してから登録できます。</p><div class="field"><label for="cardName">カード名（登録・編集）</label><input id="cardName" placeholder="例：メインカード"></div><div class="toolbar"><button type="button" class="secondary" id="addCard">カードを登録</button></div><div id="cardRegistry" class="pdf-note"></div><div class="field"><label for="pdfCard">今回読み込むカード</label><select id="pdfCard"></select></div><div class="field"><label for="pdfFile">利用明細PDF</label><input id="pdfFile" type="file" accept="application/pdf,.pdf"></div><button class="primary" type="button" id="parsePdf">PDFを読み込む</button><div id="pdfStatus" class="pdf-note" aria-live="polite"></div><div class="ratio-fields"><div class="field"><label for="meRatio"><span id="meRatioLabel">利用者1</span>の負担割合（%）</label><input id="meRatio" type="number" min="0" max="100" value="50"></div><div class="field"><label for="wifeRatio"><span id="wifeRatioLabel">利用者2</span>の負担割合（%）</label><input id="wifeRatio" type="number" min="0" max="100" value="50"></div></div><p class="pdf-note">家族利用分をこの割合で分割。合計100%に設定してください。</p><div id="txTotals"></div><div class="tx-tools"><input id="txSearch" type="search" placeholder="支払い先を検索" aria-label="支払い先を検索"><select id="txFilter" aria-label="確認状態"><option value="all">すべての明細</option><option value="review">要確認のみ</option><option value="confirmed">確認済みのみ</option></select><select id="txWho" aria-label="利用者"><option value="all">すべての利用者</option><option value="me">利用者1</option><option value="wife">利用者2</option><option value="family">家族利用</option><option value="unassigned">利用者未設定</option></select></div><p id="txShown" class="pdf-note"></p><div id="txList"></div><div class="toolbar"><button type="button" class="secondary" id="addTx">＋ 明細を手動追加</button><button type="button" class="primary" id="saveTx">利用一覧を保存</button></div><p class="pdf-note">画像スキャンPDF、暗号化PDF、特殊レイアウトは読み取れない場合があります。抽出結果は必ず照合してください。</p></section>
 <section class="card">
     <h2>データのバックアップ</h2>
-    <p class="note">データはこのiPhoneのブラウザ内に保存されます。機種変更やブラウザのデータ消去に備え、定期的にバックアップを保存してください。自動で銀行・カード口座へ接続する機能や、家族間の同期はありません。</p>
-    <div class="toolbar"><button class="secondary" id="exportBtn">バックアップを書き出す</button><button class="secondary" id="importBtn">バックアップを読み込む</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
+    <p class="note">全月のデータをバックアップします。旧形式の集計月がないカード明細は、復元時に上部で選んだ集計月へ追加します。同じ明細は既存データを優先し、上書きしません。</p><p class="note" id="backupCounts" aria-live="polite"></p><p class="note">データはこのiPhoneのブラウザ内に保存されます。機種変更やブラウザのデータ消去に備え、定期的にバックアップを保存してください。自動で銀行・カード口座へ接続する機能や、家族間の同期はありません。</p>
+    <div class="toolbar"><button class="secondary" id="exportBtn">バックアップを書き出す</button><button class="secondary" id="importBtn">バックアップを読み込む</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><button class="subtle" id="undoRestore" type="button" style="width:100%;margin-top:10px" hidden>直前の復元・PDF登録を取り消す</button><p class="note" id="backupStatus" aria-live="polite"></p>
     <p class="note" style="margin-top:12px">このアプリは手入力用です。銀行の正式な引き落とし確定額ではなく、登録した予定の合計を表示します。</p>
   </section>
 </main><div class="toast" id="toast" role="status"></div>
@@ -93,7 +113,8 @@ function render(){
  $('total').textContent=yen(total);$('count').textContent=all.length+'件';$('paid').textContent=yen(paid);
  const cat=$('filterCat').value,status=$('filterStatus').value;
  const shown=all.filter(e=>(cat==='all'||e.category===cat)&&(status==='all'||(status==='paid'?e.paid:!e.paid))).sort((a,b)=>a.day-b.day||a.name.localeCompare(b.name,'ja'));
- $('items').innerHTML=shown.length?shown.map(e=>`<div class="item"><div class="itemmain"><div class="itemname">${escapeHtml(e.name)}</div><div class="meta"><span class="tag">${escapeHtml(e.category)}</span><span>${e.day}日</span><span>${e.recurring?'毎月固定費':'単月'}</span><span>${e.paid?'支払い済み':'未払い'}</span></div></div><div class="itemright"><div class="money">${yen(e.amount)}</div><div class="actions"><button class="secondary" data-act="toggle" data-id="${e.id}">${e.paid?'未払いに戻す':'支払い済み'}</button><button class="subtle" data-act="edit" data-id="${e.id}">編集</button><button class="danger" data-act="delete" data-id="${e.id}">削除</button></div></div></div>`).join(''):'<div class="empty">この月の明細はまだありません。上から追加してね。</div>';
+ $('items').innerHTML=shown.length?shown.map(e=>`<div class="item"><div class="itemmain"><div class="itemname">${escapeHtml(e.name)}</div><div class="meta"><span class="tag">${escapeHtml(e.category)}</span><span>${e.day}日</span><span>${e.recurring?'毎月固定費':'単月'}</span><span>${e.paid?'支払い済み':'未払い'}</span></div></div><div class="itemright"><div class="money">${yen(e.amount)}</div><div class="actions"><button class="secondary" data-act="toggle" data-id="${escapeHtml(e.id)}">${e.paid?'未払いに戻す':'支払い済み'}</button><button class="subtle" data-act="edit" data-id="${escapeHtml(e.id)}">編集</button><button class="danger" data-act="delete" data-id="${escapeHtml(e.id)}">削除</button></div></div></div>`).join(''):'<div class="empty">この月の明細はまだありません。上から追加してね。</div>';
+ if(window.shiharaiCardState)updateBackupCounts();
  const cats=CATS.map(c=>({c,v:all.filter(e=>e.category===c).reduce((s,e)=>s+e.amount,0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
  $('breakdown').innerHTML=cats.length?cats.map(x=>`<div class="categoryrow"><div class="cathead"><span>${escapeHtml(x.c)}</span><strong>${yen(x.v)}</strong></div><div class="track"><div class="fill" style="width:${total?x.v/total*100:0}%"></div></div><div class="pct">${total?(x.v/total*100).toFixed(1):'0.0'}% ・ ${all.filter(e=>e.category===x.c).length}件</div></div>`).join(''):'<div class="empty">登録すると自動で内訳が表示されます。</div>';
 }
@@ -118,19 +139,110 @@ $('items').addEventListener('click',ev=>{
  if(b.dataset.act==='delete'&&confirm(`「${e.name}」を削除しますか？${e.recurring?'\\nこの月の明細のみ削除します。':''}`)){entries=entries.filter(x=>x.id!==e.id);save();render();notify('削除しました')}
 });
 $('month').addEventListener('change',render);$('filterCat').addEventListener('change',render);$('filterStatus').addEventListener('change',render);
+const BACKUP_KEYS={entries:KEY,cardTransactions:'shiharai-card-transactions-v1',cardRatio:'shiharai-card-ratio-v1',cardLabels:'shiharai-card-labels-v1',personNames:'shiharai-person-names-v1'};
+const UNDO_KEY='shiharai-manager-before-restore-v1';
+function validMonth(v){return typeof v==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(v)}
+function validCard(x){return x&&typeof x==='object'&&typeof x.name==='string'&&Number.isSafeInteger(x.amount)&&(!x.month||validMonth(x.month))&&(x.id===undefined||x.id===''||typeof x.id==='string')}
+function validRatio(x){return x&&typeof x==='object'&&Number.isFinite(x.me)&&Number.isFinite(x.wife)&&x.me>=0&&x.wife>=0&&x.me<=100&&x.wife<=100&&Math.abs(x.me+x.wife-100)<1e-8}
+function validPeople(x){return x&&typeof x==='object'&&!Array.isArray(x)&&['me','wife','pdfMe','pdfWife','pdfMeSuffix','pdfWifeSuffix'].every(k=>x[k]===undefined||typeof x[k]==='string')}
+function cardSignature(x,month=x.month){return JSON.stringify([month||'',x.card||'',x.date||'',x.name,x.amount])}
+function createImportRows(incoming,current,target){
+ const rows=current.map(x=>({...x})),before=rows.length,ids=new Set(rows.map(x=>x.id).filter(Boolean)),matched=new Set();
+ let added=0,matchedCount=0,assigned=0;
+ for(const original of incoming){
+  const x={...original},legacy=!validMonth(x.month)||!x.id||x.source==='legacy'||String(x.id).startsWith('legacy-');
+  if(!validMonth(x.month))x.month=target;
+  let match=x.id?rows.findIndex(r=>r.id===x.id):-1;
+  // Legacy backups have no stable ID. Match one occurrence at a time, preserving genuine equal purchases.
+  if(match<0&&legacy)match=rows.findIndex((r,i)=>!matched.has(i)&&cardSignature(r)===cardSignature(x));
+  if(match<0&&legacy)match=rows.findIndex((r,i)=>!matched.has(i)&&!validMonth(r.month)&&cardSignature(r,x.month)===cardSignature(x));
+  if(match>=0){
+   matched.add(match);matchedCount++;
+   if(!validMonth(rows[match].month)){rows[match].month=x.month;assigned++}
+   continue;
+  }
+  if(!x.id||ids.has(x.id))x.id=uid();
+  while(ids.has(x.id))x.id=uid();
+  x.source=x.source||'legacy';
+  if(!['me','wife','family','unassigned'].includes(x.who)){x.who='unassigned';x.status='review'}
+  rows.push(x);ids.add(x.id);matched.add(rows.length-1);added++;
+ }
+ return {rows,before,added,matchedCount,assigned};
+}
+function snapshot(){
+ const card=window.shiharaiCardState.get();
+ return {format:'shiharai-manager-backup',version:2,exportedAt:new Date().toISOString(),selectedMonth:$('month').value,entries:entries.map(x=>({...x})),...card};
+}
+function backupStatus(msg){$('backupStatus').textContent=msg;notify(msg)}
+function updateBackupCounts(){
+ if(!window.shiharaiCardState)return;
+ const d=snapshot(),months=new Set([...d.entries,...d.cardTransactions].map(x=>x.month).filter(validMonth));
+ $('backupCounts').textContent=`保存対象（全月）：引き落とし ${d.entries.length}件・カード明細 ${d.cardTransactions.length}件・集計月 ${months.size}か月`;
+ try{$('undoRestore').hidden=!localStorage.getItem(UNDO_KEY)}catch(e){$('undoRestore').hidden=true}
+}
+window.shiharaiBackupChanged=updateBackupCounts;
+function writeSnapshot(d,undo){
+ // Before import, persist a full pre-restore snapshot, including current unsaved edits.
+ const priorUndo=localStorage.getItem(UNDO_KEY);const prior={};for(const [field,key] of Object.entries(BACKUP_KEYS))prior[key]=localStorage.getItem(key);
+ if(undo){
+  const payload=JSON.stringify(undo);localStorage.setItem(UNDO_KEY,payload);
+  if(localStorage.getItem(UNDO_KEY)!==payload)throw Error('snapshot verification');
+ }
+ try{
+  for(const [field,key] of Object.entries(BACKUP_KEYS)){
+   const val=JSON.stringify(d[field]);localStorage.setItem(key,val);
+   if(localStorage.getItem(key)!==val)throw Error('write verification');
+  }
+ }catch(err){
+  let rollbackOK=true;
+  for(const [key,val] of Object.entries(prior)){try{if(val===null)localStorage.removeItem(key);else localStorage.setItem(key,val);if(localStorage.getItem(key)!==val)rollbackOK=false}catch(e){rollbackOK=false}}
+  if(!rollbackOK)throw Error('rollback failure');try{if(priorUndo===null)localStorage.removeItem(UNDO_KEY);else localStorage.setItem(UNDO_KEY,priorUndo)}catch(e){}throw err;
+ }
+}
+function applySnapshot(d){
+ entries=d.entries.map(x=>({...x}));resetForm();window.shiharaiCardState.set(d);render();updateBackupCounts();
+}
 $('exportBtn').addEventListener('click',()=>{
- const blob=new Blob([JSON.stringify({format:'shiharai-manager-backup',version:1,exportedAt:new Date().toISOString(),entries,cardTransactions:JSON.parse(localStorage.getItem('shiharai-card-transactions-v1')||'[]'),cardRatio:JSON.parse(localStorage.getItem('shiharai-card-ratio-v1')||'{\"me\":50,\"wife\":50}'),cardLabels:JSON.parse(localStorage.getItem('shiharai-card-labels-v1')||'[]')},null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`引き落とし管理_backup_${thisMonth}.json`;a.click();URL.revokeObjectURL(url);notify('バックアップを書き出しました');
+ try{
+  const d=snapshot();
+  const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`引き落とし管理_backup_${thisMonth}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  backupStatus(`書き出し：引き落とし ${d.entries.length}件、カード明細 ${d.cardTransactions.length}件（全月）。ファイルを保存してください。`);
+ }catch(e){backupStatus('バックアップを作成できませんでした。保存データを変更していません。')}
 });
 $('importBtn').addEventListener('click',()=>$('importFile').click());
 $('importFile').addEventListener('change',async ev=>{
  const f=ev.target.files[0];if(!f)return;
- try{const d=JSON.parse(await f.text()),arr=Array.isArray(d)?d:d.entries;if(!Array.isArray(arr)||!arr.every(validEntry))throw Error('invalid');
- if(!confirm(`バックアップの${arr.length}件を読み込みます。既存データに追加し、同じIDは置き換えます。続けますか？`))return;
- const map=new Map(entries.map(e=>[e.id,e]));arr.forEach(e=>map.set(e.id,e));entries=[...map.values()];save();if(Array.isArray(d.cardTransactions))localStorage.setItem('shiharai-card-transactions-v1',JSON.stringify(d.cardTransactions));if(d.cardRatio&&typeof d.cardRatio==='object')localStorage.setItem('shiharai-card-ratio-v1',JSON.stringify(d.cardRatio));if(Array.isArray(d.cardLabels))localStorage.setItem('shiharai-card-labels-v1',JSON.stringify(d.cardLabels));render();notify('バックアップを読み込みました。PDF明細も復元しました')
- }catch(e){notify('読み込めません。正しいバックアップJSONを選んでください')}finally{ev.target.value=''}
+ try{
+  const source=JSON.parse(await f.text()),d=Array.isArray(source)?{entries:source}:source;
+  if(!d||typeof d!=='object'||(!Array.isArray(d.entries)&&!Array.isArray(d.cardTransactions)))throw Error('invalid format');
+  if(d.entries!==undefined&&(!Array.isArray(d.entries)||!d.entries.every(validEntry)))throw Error('invalid entries');
+  if(d.cardTransactions!==undefined&&(!Array.isArray(d.cardTransactions)||!d.cardTransactions.every(validCard)))throw Error('invalid cards');
+  if(d.cardRatio!==undefined&&!validRatio(d.cardRatio))throw Error('invalid ratio');
+  if(d.cardLabels!==undefined&&(!Array.isArray(d.cardLabels)||!d.cardLabels.every(x=>typeof x==='string')))throw Error('invalid labels');
+  if(d.personNames!==undefined&&!validPeople(d.personNames))throw Error('invalid names');
+  if($('parsePdf').disabled){backupStatus('PDFの読み取りが終わってから復元してください。');return}
+  const before=snapshot(),incoming=d.cardTransactions||[],legacyCount=incoming.filter(x=>!validMonth(x.month)).length,target=$('month').value;
+  if(legacyCount&&!validMonth(target)){backupStatus('画面上部で集計月を選択してから復元してください。');return}
+  const mapped=createImportRows(incoming,before.cardTransactions,target);
+  const regular=new Map(before.entries.map(x=>[x.id,x]));let regularAdded=0;
+  for(const x of d.entries||[]){if(!regular.has(x.id)){regular.set(x.id,x);regularAdded++}}
+  const next={...before,entries:[...regular.values()],cardTransactions:mapped.rows,cardLabels:[...new Set([...before.cardLabels,...(d.cardLabels||[]),...mapped.rows.map(x=>x.card).filter(Boolean)])],cardRatio:d.cardRatio||before.cardRatio,personNames:{...before.personNames,...(d.personNames||{})}};
+  if(!confirm(`バックアップ：引き落とし ${(d.entries||[]).length}件、カード明細 ${incoming.length}件\n${legacyCount?`集計月がない ${legacyCount}件は「${target}」へ復元します。違う場合はキャンセルして集計月を選び直してください。\n`:''}追加：引き落とし ${regularAdded}件、カード明細 ${mapped.added}件\n既存と一致：カード明細 ${mapped.matchedCount}件（既存の分類を維持）\n復元後（全月）：引き落とし ${next.entries.length}件、カード明細 ${next.cardTransactions.length}件\n既存明細は削除しません。${d.cardRatio||d.personNames?'バックアップに含まれる負担割合・利用者設定は更新します。':''}\n復元しますか？`))return;
+  writeSnapshot(next,before);applySnapshot(next);
+  backupStatus(`復元完了：引き落とし ${next.entries.length}件、カード明細 ${next.cardTransactions.length}件（全月）。${legacyCount?`旧形式は ${target} に復元しました。`:''}`);
+ }catch(e){backupStatus(e.message==='rollback failure'?'復元に失敗しました。直前の復元・PDF登録を取り消す機能、または元のバックアップを使用してください。':'復元できませんでした。ファイルの形式・空き容量を確認してください。既存データを削除しないように処理しました。')}
+ finally{ev.target.value='';updateBackupCounts()}
 });
-setupSelects();read();render();
+$('undoRestore').addEventListener('click',()=>{
+ try{
+  if($('parsePdf').disabled){backupStatus('PDF読み取りが終わってから取り消してください。');return}
+  const prev=JSON.parse(localStorage.getItem(UNDO_KEY)||'null');if(!prev)return;
+  if(!confirm('直前の復元・PDF登録前の状態に戻します。その後の編集は失われます。続けますか？'))return;
+  const before=snapshot();writeSnapshot(prev,before);applySnapshot(prev);backupStatus(`復元を取り消しました：引き落とし ${prev.entries.length}件、カード明細 ${prev.cardTransactions.length}件`);
+ }catch(e){backupStatus('取り消しに失敗しました。元のバックアップを保管してください。')}
+});
+window.shiharaiImportSnapshot=snapshot;window.shiharaiImportCommit=(next,before)=>{writeSnapshot(next,before);applySnapshot(next)};setupSelects();read();render();
 })();
 </script>
 <script>
@@ -138,8 +250,260 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
 }
 </script>
-<script>(()=>{const K='shiharai-card-transactions-v1',R='shiharai-card-ratio-v1',C='shiharai-card-labels-v1',P='shiharai-person-names-v1',$=id=>document.getElementById(id);let tx=[],cards=[];try{cards=JSON.parse(localStorage.getItem(C)||'[]')}catch(e){}if(!cards.length)cards=['メインカード'];try{tx=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
-let activeMonth=$('month').value;tx=tx.map((x,i)=>({...x,id:x.id||('legacy-'+i+'-'+Date.now()),month:/^\d{4}-\d{2}$/.test(x.month||'')?x.month:activeMonth,source:x.source||'legacy'}));function monthTx(){return tx.filter(x=>x.month===activeMonth)}$('month').addEventListener('change',()=>{activeMonth=$('month').value;render()});let ratio={me:50,wife:50};try{ratio=Object.assign(ratio,JSON.parse(localStorage.getItem(R)||'{}'))}catch(e){}$('meRatio').value=ratio.me;$('wifeRatio').value=ratio.wife;let people={me:'利用者1',wife:'利用者2'};try{people=Object.assign(people,JSON.parse(localStorage.getItem(P)||'{}'))}catch(e){}$('personMe').value=people.me;$('personWife').value=people.wife;function updatePeople(){people.me=$('personMe').value.trim()||'利用者1';people.wife=$('personWife').value.trim()||'利用者2';$('meRatioLabel').textContent=people.me;$('wifeRatioLabel').textContent=people.wife;}updatePeople();$('savePeople').onclick=()=>{updatePeople();localStorage.setItem(P,JSON.stringify(people));render();$('peopleStatus').textContent='表示名をこの端末に保存しました'};const yen=n=>'¥'+Math.round(n||0).toLocaleString('ja-JP'),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function cardUI(){ $('cardRegistry').textContent='登録済み：'+cards.join(' ／ '); $('pdfCard').innerHTML=cards.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');}function calc(){const visible=monthTx();let m=+$('meRatio').value,w=+$('wifeRatio').value,ok=m>=0&&w>=0&&m+w===100,a=0,b=0;visible.forEach(x=>{if(x.who==='me')a+=x.amount;if(x.who==='wife')b+=x.amount;if(x.who==='family'&&ok){a+=x.amount*m/100;b+=x.amount*w/100}});let by={};visible.forEach(x=>by[x.card||'カード未設定']=(by[x.card||'カード未設定']||0)+x.amount);let cardHtml=Object.entries(by).map(([k,v])=>`<p class="pdf-note">${esc(k)}：${yen(v)}</p>`).join('');$('txTotals').innerHTML=`<div class="person-totals"><div class="person-total"><small>${esc(people.me)}が支払う金額</small><strong>${yen(a)}</strong></div><div class="person-total"><small>${esc(people.wife)}が支払う金額</small><strong>${yen(b)}</strong></div></div>${cardHtml}<p class="pdf-note">明細合計 ${yen(visible.reduce((s,x)=>s+x.amount,0))} ・ ${visible.length}件（要確認 ${visible.filter(x=>x.status==='review').length}件） ${ok?'':'割合の合計を100%にしてください'}</p>`}function render(){const visible=monthTx();$('txList').innerHTML=visible.map((x)=>`<div class="txrow" data-id="${esc(x.id||'')}"><div class="wide"><span class="${x.status==='review'?'review-badge':'ok-badge'}">${x.status==='review'?'要確認':'確認済み'}</span></div><div class="wide"><label>確認状態</label><select data-k="status"><option value="review" ${x.status==='review'?'selected':''}>要確認</option><option value="confirmed" ${x.status!=='review'?'selected':''}>確認済み</option></select></div><div class="wide"><label>カード</label><select data-k="card">${cards.map(c=>`<option value="${esc(c)}" ${(x.card||cards[0])===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div class="wide"><label>利用内容</label><input data-k="name" value="${esc(x.name)}"></div><div><label>利用日</label><input data-k="date" value="${esc(x.date||'')}"></div><div><label>金額（円）</label><input data-k="amount" type="number" min="0" value="${x.amount}"></div><div class="wide"><label>利用者</label><select data-k="who"><option value="me" ${x.who==='me'?'selected':''}>${esc(people.me)}が使った</option><option value="wife" ${x.who==='wife'?'selected':''}>${esc(people.wife)}が使った</option><option value="family" ${x.who==='family'?'selected':''}>家族で使った</option></select></div><button class="danger txremove" data-del="${esc(x.id||'')}">削除</button></div>`).join('');calc();drawMonthBars()}function drawMonthBars(){const months=[];for(let i=5;i>=0;i--){const [y,m]=activeMonth.split('-').map(Number);const d=new Date(y,m-1-i,1);months.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`)}const sums=months.map(m=>tx.filter(x=>x.month===m).reduce((a,x)=>a+(Number(x.amount)||0),0));const max=Math.max(1,...sums);$('monthBars').innerHTML=months.map((m,i)=>`<div class="month-bar-col"><span class="month-bar-value">${sums[i]?Math.round(sums[i]/1000)+'千':''}</span><div class="month-bar" style="height:${Math.max(3,sums[i]/max*100)}%"></div><span class="month-bar-label">${Number(m.slice(5))}月</span></div>`).join('')}$('txList').addEventListener('input',e=>{let r=e.target.closest('.txrow'),k=e.target.dataset.k;if(r&&k){const item=tx.find(x=>x.id===r.dataset.id);if(!item)return;item[k]=k==='amount'?Math.max(0,+e.target.value||0):e.target.value;calc();drawMonthBars()}});$('txList').addEventListener('change',e=>{let r=e.target.closest('.txrow'),k=e.target.dataset.k;if(r&&k){const item=tx.find(x=>x.id===r.dataset.id);if(!item)return;item[k]=k==='amount'?Math.max(0,+e.target.value||0):e.target.value;if(k==='status')render();else{calc();drawMonthBars()}}});$('txList').addEventListener('click',e=>{let b=e.target.closest('[data-del]');if(b){const item=tx.find(x=>x.id===b.dataset.del);if(item)tx=tx.filter(x=>x!==item);render()}});$('meRatio').addEventListener('input',calc);$('wifeRatio').addEventListener('input',calc);$('addCard').onclick=()=>{let n=$('cardName').value.trim();if(!n)return;if(cards.includes(n)){alert('同じカード名が登録済みです');return}cards.push(n);localStorage.setItem(C,JSON.stringify(cards));$('cardName').value='';cardUI();render()};$('addTx').onclick=()=>{tx.push({id:Date.now()+'-'+Math.random(),name:'',date:'',amount:0,who:'me',card:cards[0],month:activeMonth,source:'manual'});render()};$('saveTx').onclick=()=>{let m=+$('meRatio').value,w=+$('wifeRatio').value;if(m<0||w<0||m+w!==100){alert('割合の合計を100%にしてください');return}if(tx.some(x=>!x.name.trim()||!Number.isFinite(x.amount)||x.amount<0)){alert('利用内容と金額を確認してください');return}localStorage.setItem(K,JSON.stringify(tx));localStorage.setItem(R,JSON.stringify({me:m,wife:w}));localStorage.setItem(C,JSON.stringify(cards));$('pdfStatus').textContent='利用一覧と割合を端末に保存しました'};$('parsePdf').onclick=async()=>{
+<script>(()=>{const K='shiharai-card-transactions-v1',R='shiharai-card-ratio-v1',C='shiharai-card-labels-v1',P='shiharai-person-names-v1',$=id=>document.getElementById(id);let tx=[],cards=[];try{cards=JSON.parse(localStorage.getItem(C)||'[]')}catch(e){}if(!Array.isArray(cards))cards=[];try{tx=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}if(!Array.isArray(tx))tx=[];cards=[...new Set([...cards,...tx.map(x=>x.card).filter(Boolean)])];if(!cards.length)cards=['メインカード'];
+let activeMonth=$('month').value;tx=tx.map((x,i)=>({...x,id:x.id||('legacy-'+i+'-'+Date.now()),month:/^\d{4}-(0[1-9]|1[0-2])$/.test(x.month||'')?x.month:'',source:x.source||'legacy'}));function monthTx(){return tx.filter(x=>x.month===activeMonth)}$('month').addEventListener('change',()=>{activeMonth=$('month').value;render()});let ratio={me:50,wife:50};try{ratio=Object.assign(ratio,JSON.parse(localStorage.getItem(R)||'{}'))}catch(e){}if(!Number.isFinite(ratio.me)||!Number.isFinite(ratio.wife)||ratio.me<0||ratio.wife<0||ratio.me+ratio.wife!==100)ratio={me:50,wife:50};$('meRatio').value=ratio.me;$('wifeRatio').value=ratio.wife;let people={me:'利用者1',wife:'利用者2',pdfMe:'',pdfWife:''};try{people=Object.assign(people,JSON.parse(localStorage.getItem(P)||'{}'))}catch(e){}$('personMe').value=people.me;$('personWife').value=people.wife;$('pdfNameMe').value=people.pdfMe||'';$('pdfNameWife').value=people.pdfWife||'';$('pdfSuffixMe').value=people.pdfMeSuffix||'';$('pdfSuffixWife').value=people.pdfWifeSuffix||'';function updatePeople(){people.me=$('personMe').value.trim()||'利用者1';people.wife=$('personWife').value.trim()||'利用者2';people.pdfMe=$('pdfNameMe').value.trim();people.pdfWife=$('pdfNameWife').value.trim();people.pdfMeSuffix=/^\d{5}$/.test($('pdfSuffixMe').value.trim())?$('pdfSuffixMe').value.trim():'';people.pdfWifeSuffix=/^\d{5}$/.test($('pdfSuffixWife').value.trim())?$('pdfSuffixWife').value.trim():'';$('meRatioLabel').textContent=people.me;$('wifeRatioLabel').textContent=people.wife;$('txWho').options[1].textContent=people.me;$('txWho').options[2].textContent=people.wife;}updatePeople();$('savePeople').onclick=()=>{updatePeople();localStorage.setItem(P,JSON.stringify(people));render();$('peopleStatus').textContent='利用者設定をこの端末に保存しました'};const yen=n=>'¥'+Math.round(n||0).toLocaleString('ja-JP'),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function cardUI(){const selected=$('pdfCard').value; $('cardRegistry').textContent='登録済み：'+cards.join(' ／ '); $('pdfCard').innerHTML=cards.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');if(cards.includes(selected))$('pdfCard').value=selected;}function splitRatio(){
+ const meInput=$('meRatio').value,wifeInput=$('wifeRatio').value;
+ const m=Number(meInput),w=Number(wifeInput);
+ return {m,w,ok:meInput!==''&&wifeInput!==''&&Number.isFinite(m)&&Number.isFinite(w)&&m>=0&&w>=0&&m<=100&&w<=100&&m+w===100};
+}
+function calc(){
+ const unknown=tx.filter(x=>!x.month);
+ $('legacyNotice').hidden=!unknown.length;
+ $('legacyNotice').innerHTML=unknown.length?`<div class="split-warning">集計月が未設定の旧明細が ${unknown.length}件残っています。現在の集計月（${esc(activeMonth)}）に登録する場合は下のボタンを押してください。<button type="button" id="assignLegacyMonth" class="secondary" style="margin-top:8px;width:100%">選択中の月に登録</button></div>`:'';
+ if(unknown.length)$('assignLegacyMonth').onclick=()=>{
+  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(activeMonth)||!confirm(`旧明細 ${unknown.length}件を ${activeMonth} に登録しますか？`))return;
+  const next=tx.map(x=>x.month?x:{...x,month:activeMonth});
+  try{localStorage.setItem(K,JSON.stringify(next));tx=next;render()}catch(e){alert('保存に失敗しました。元の明細は変更していません。')}
+ };
+ const visible=monthTx(),{m,w,ok}=splitRatio();
+ let personalMe=0,personalWife=0,family=0,total=0,unassigned=0;
+ const by=new Map();
+ visible.forEach(x=>{
+  const amount=Number(x.amount)||0,card=x.card||'カード未設定';
+  total+=amount;by.set(card,(by.get(card)||0)+amount);
+  if(x.who==='me')personalMe+=amount;
+  else if(x.who==='wife')personalWife+=amount;
+  else if(x.who==='family')family+=amount;
+  else unassigned+=amount;
+ });
+ // 家族利用の月合計を按分。1円の端数は利用者1側で四捨五入し、残りを利用者2に割り当てる。
+ const familyMe=ok?Math.round(family*m/100):0;
+ const familyWife=ok?family-familyMe:0;
+ function personCard(name,personal,share,percentage){
+  const ready=ok||family===0;
+  return `<div class="person-total">
+   <div class="person-total-head"><small>${esc(name)}の支払い額</small><strong>${ready?yen(personal+share):'未確定'}</strong></div>
+   <dl class="person-split">
+    <div><dt>個人利用分</dt><dd>${yen(personal)}</dd></div>
+    <div><dt>家族利用の負担分${ok?'（'+percentage+'%）':''}</dt><dd>${ok?yen(share):family===0?yen(0):'未確定'}</dd></div>
+   </dl>
+  </div>`;
+ }
+ const cardHtml=[...by].map(([k,v])=>`<p class="pdf-note">${esc(k)}：${yen(v)}</p>`).join('');
+ const summary=`<div class="person-totals">${personCard(people.me,personalMe,familyMe,m)}${personCard(people.wife,personalWife,familyWife,w)}</div>
+  <div class="usage-summary"><div><span>個人利用合計</span><b>${yen(personalMe+personalWife)}</b></div><div><span>家族利用合計（按分前）</span><b>${yen(family)}</b></div></div>
+  ${ok?'':'<p class="split-warning" role="status">負担割合を入力し、合計を100%にしてください。</p>'}
+  ${visible.some(x=>!['me','wife','family'].includes(x.who))?`<p class="split-warning">利用者未設定の明細 ${yen(unassigned)} は、個人・家族の集計に含まれていません。</p>`:''}
+  <p class="pdf-note">明細合計 ${yen(total)} ・ ${visible.length}件（要確認 ${visible.filter(x=>x.status==='review').length}件）${visible.some(x=>x.kind==='adjustment')?`<br>利用・手数料 ${visible.filter(x=>x.kind!=='adjustment').length}件 ${yen(visible.filter(x=>x.kind!=='adjustment').reduce((a,x)=>a+x.amount,0))}<br>返金・調整 ${visible.filter(x=>x.kind==='adjustment').length}件 ${yen(visible.filter(x=>x.kind==='adjustment').reduce((a,x)=>a+x.amount,0))}`:''}</p>`;
+ $('topTxTotals').innerHTML=summary;$('txTotals').innerHTML=summary+cardHtml;if(window.shiharaiBackupChanged)window.shiharaiBackupChanged();
+}
+function render(){const all=monthTx(),q=$('txSearch').value.trim().toLowerCase(),f=$('txFilter').value,w=$('txWho').value;const visible=all.filter(x=>(!q||String(x.name).toLowerCase().includes(q))&&(f==='all'||(f==='review'?x.status==='review':x.status!=='review'))&&(w==='all'||x.who===w));$('txShown').textContent=`${visible.length} / ${all.length}件を表示`; $('txList').innerHTML=visible.map((x)=>`<div class="txrow" data-id="${esc(x.id||'')}"><div class="wide"><span class="${x.status==='review'?'review-badge':'ok-badge'}">${x.status==='review'?'要確認':'確認済み'}</span>${x.kind==='adjustment'?'<span class="adjustment-badge">返金・調整</span>':x.kind==='fee'?'<span class="adjustment-badge">年会費・手数料等</span>':''}${Number.isInteger(x.pdfPage)?`<span class="pdf-note" style="float:right">PDF ${x.pdfPage}ページ</span>`:''}</div><div class="wide"><label>確認状態</label><select data-k="status"><option value="review" ${x.status==='review'?'selected':''}>要確認</option><option value="confirmed" ${x.status!=='review'?'selected':''}>確認済み</option></select></div><div class="wide"><label>カード</label><select data-k="card">${cards.map(c=>`<option value="${esc(c)}" ${(x.card||cards[0])===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div class="wide"><label>支払い先・利用内容</label><input data-k="name" value="${esc(x.name)}"></div><div><label>利用日</label><input data-k="date" value="${esc(x.date||'')}"></div><div><label>金額（円）</label><input data-k="amount" type="number" step="1" value="${x.amount}"></div><div class="wide"><label>利用者</label><select data-k="who"><option value="unassigned" ${!['me','wife','family'].includes(x.who)?'selected':''}>利用者未設定（要確認）</option><option value="me" ${x.who==='me'?'selected':''}>${esc(people.me)}が使った</option><option value="wife" ${x.who==='wife'?'selected':''}>${esc(people.wife)}が使った</option><option value="family" ${x.who==='family'?'selected':''}>家族で使った</option></select></div><button class="danger txremove" data-del="${esc(x.id||'')}">削除</button></div>`).join('');calc();drawMonthBars()}function drawMonthBars(){const months=[];for(let i=5;i>=0;i--){const [y,m]=activeMonth.split('-').map(Number);const d=new Date(y,m-1-i,1);months.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`)}const sums=months.map(m=>tx.filter(x=>x.month===m).reduce((a,x)=>a+(Number(x.amount)||0),0));const max=Math.max(1,...sums);$('monthBars').innerHTML=months.map((m,i)=>`<div class="month-bar-col"><span class="month-bar-value">${sums[i]?Math.round(sums[i]/1000)+'千':''}</span><div class="month-bar" style="height:${Math.max(3,sums[i]/max*100)}%"></div><span class="month-bar-label">${Number(m.slice(5))}月</span></div>`).join('')}$('txSearch').addEventListener('input',render);$('txFilter').addEventListener('change',render);$('txWho').addEventListener('change',render);$('txList').addEventListener('input',e=>{let r=e.target.closest('.txrow'),k=e.target.dataset.k;if(r&&k){const item=tx.find(x=>x.id===r.dataset.id);if(!item)return;item[k]=k==='amount'?(+e.target.value||0):e.target.value;calc();drawMonthBars()}});$('txList').addEventListener('change',e=>{let r=e.target.closest('.txrow'),k=e.target.dataset.k;if(r&&k){const item=tx.find(x=>x.id===r.dataset.id);if(!item)return;item[k]=k==='amount'?(+e.target.value||0):e.target.value;if(k==='who'&&item.who==='unassigned'){item.status='review';render()}else if(k==='status')render();else{calc();drawMonthBars()}}});$('txList').addEventListener('click',e=>{let b=e.target.closest('[data-del]');if(b){const item=tx.find(x=>x.id===b.dataset.del);if(item)tx=tx.filter(x=>x!==item);render()}});$('meRatio').addEventListener('input',calc);$('wifeRatio').addEventListener('input',calc);$('addCard').onclick=()=>{let n=$('cardName').value.trim();if(!n)return;if(cards.includes(n)){alert('同じカード名が登録済みです');return}cards.push(n);localStorage.setItem(C,JSON.stringify(cards));$('cardName').value='';cardUI();render()};$('addTx').onclick=()=>{tx.push({id:Date.now()+'-'+Math.random(),name:'',date:'',amount:0,who:'me',card:cards[0],month:activeMonth,source:'manual'});render()};$('saveTx').onclick=()=>{const {m,w,ok}=splitRatio();if(!ok){alert('割合の合計を100%にしてください');return}if(tx.some(x=>!x.name.trim()||!Number.isSafeInteger(x.amount))){alert('利用内容と金額を確認してください');return}localStorage.setItem(K,JSON.stringify(tx));localStorage.setItem(R,JSON.stringify({me:m,wife:w}));ratio={me:m,wife:w};localStorage.setItem(C,JSON.stringify(cards));$('pdfStatus').textContent='利用一覧と割合を端末に保存しました'};// PDFの利用者判定：名前を含む小計行を区切りとし、直前の未分類明細をまとめて割り当てる。
+function compactLabel(value){return String(value||'').normalize('NFKC').replace(/[\s・･:：]/g,'')}
+function markerType(value){
+ const raw=String(value||'').replace(/\s/g,''),t=compactLabel(value);
+ if(/\d{1,2}月\d{1,2}日/.test(t))return '';
+ if(/その.のご¼»_/.test(raw))return 'stop';
+ if(/½YごÝÜÙi\]/.test(raw))return 'end';
+ if(/½YごÝÜÙ/.test(raw))return 'start';
+ if(/その他の(?:ご)?(?:請求|利用)|その.のご¼»_/.test(t))return 'stop';
+ if(/(?:今月|今回)?ご?利用(?:額|金額)(?:の)?(?:合計|小計)|利用分(?:合計)?|½YごÝÜÙi\]/.test(t))return 'end';
+ if(/(?:今月|今回)ご?利用(?:額|金額)|½YごÝÜÙ/.test(t)&&!/合計|小計/.test(t))return 'start';
+ return '';
+}
+function matchOwner(value,names){
+ const t=compactLabel(value),matches=['me','wife'].filter(k=>{
+  const alias=compactLabel(names[k]);return alias.length>=2&&t.includes(alias);
+ });return matches.length===1?matches[0]:'unassigned';
+}
+function assignOwners(rows,markers){
+ let pending=[],header='unassigned';
+ const events=[...rows.map(row=>({page:row.pdfPage,y:row.pdfY,row})),...markers].filter(e=>Number.isFinite(e.y)).sort((a,b)=>a.page-b.page||a.y-b.y||(a.row?1:-1));
+ function flush(owner){for(const row of pending){row.who=owner;if(owner==='unassigned')row.status='review'}pending=[];}
+ for(const e of events){
+  if(e.row){pending.push(e.row);continue;}
+  if(e.type==='end'){
+   // 小計行が優先。見出しと矛盾する場合は自動確定しない。
+   const owner=e.conflict?'unassigned':e.owner!=='unassigned'&&header!=='unassigned'&&e.owner!==header?'unassigned':e.owner!=='unassigned'?e.owner:header;
+   flush(owner);header='unassigned';
+  }else if(e.type==='start'){flush(header);header=e.owner;}
+  else if(e.type==='stop'){flush(header);header='unassigned';}
+ }
+ flush(header);
+}
+async function collectMarkers(page,viewport,canvas,lines,items,worker,names,pn){
+ const marks=[];const tolerance=10*viewport.scale;
+ function add(y,text,type){
+  if(!Number.isFinite(y)||!type)return;
+  const owner=matchOwner(text,names);
+  const old=marks.find(m=>m.type===type&&Math.abs(m.y-y)<=tolerance);
+  if(old){if(old.owner==='unassigned')old.owner=owner;else if(owner!=='unassigned'&&old.owner!==owner){old.owner='unassigned';old.conflict=true;}return;}
+  marks.push({page:pn,y,type,owner});
+ }
+ // OCRの同じ高さに分割された名前・ラベルも結合して認識する。
+ for(const l of lines){if(!Number.isFinite(l.y))continue;const same=lines.filter(x=>Number.isFinite(x.y)&&Math.abs(x.y-l.y)<=tolerance).map(x=>x.text).join(' ');const type=markerType(same);if(type==='start'&&!/様|さま/.test(compactLabel(same))&&matchOwner(same,names)==='unassigned')continue;if(type)add(l.y,same,type);}
+ // PDF文字層が文字化けする場合でも、既知の一般的な小計ラベルの位置を利用する。
+ for(const it of items){
+  const same=items.filter(x=>Math.abs(x.y-it.y)<2.5).sort((a,b)=>a.x-b.x).map(x=>x.str).join(' ');
+  const type=markerType(same);if(!type)continue;
+  // 金額サマリーなど、名前のない通常の見出しは除外する。
+  if(type==='start'&&!/½YごÝÜÙ.*Z|様|さま/.test(same.replace(/\s/g,''))&&matchOwner(same,names)==='unassigned')continue;
+  const y=viewport.convertToViewportPoint(0,it.y)[1]-4*viewport.scale;
+  add(y,same,type);
+ }
+ // 小計の名前が全ページOCRで読めなかった場合は、該当行の左側だけ再認識する。
+ for(const mark of marks){
+  if(mark.type!=='end'||mark.owner!=='unassigned'||mark.conflict)continue;
+  const crop=document.createElement('canvas');const h=Math.round(22*viewport.scale),w=Math.round(canvas.width*.68),top=Math.max(0,Math.min(canvas.height-h,Math.round(mark.y-h/2)));
+  crop.width=w*2;crop.height=h*2;
+  crop.getContext('2d').drawImage(canvas,0,top,w,h,0,0,crop.width,crop.height);
+  try{const r=await worker.recognize(crop);mark.owner=matchOwner(r.data.text,names);}catch(e){}finally{crop.width=1;crop.height=1;}
+ }
+ return marks;
+}
+// Amex: the date and JPY amount are read from the PDF text coordinates, not OCR.
+// No transaction is identified by date/merchant/amount alone: equal purchases are legitimate.
+function amexLines(items,width,height){
+ const lines=[];
+ for(const it of items){if(!it.str||!it.str.trim())continue;const x=it.x*595.2/width,y=it.y*841.68/height;let l=lines.find(l=>Math.abs(l.y-y)<2.2);if(!l){l={y,items:[]};lines.push(l)}l.items.push({x,str:it.str});}
+ return lines.sort((a,b)=>b.y-a.y).map(l=>({...l,items:l.items.sort((a,b)=>a.x-b.x)}));
+}
+function amexJoin(l,a,b){return l.items.filter(i=>i.x>=a&&i.x<b).map(i=>i.str).join(' ').trim()}
+function amexCompact(s){return s.replace(/\s/g,'')}
+function amexMoney(s){const t=amexCompact(s.normalize('NFKC')).replace(/[−–]/g,'-').replace(/\([*＊]\)$/,'');return /^-?(?:\d{1,3}(?:,\d{3})+|\d+)$/.test(t)?Number(t.replace(/,/g,'')):null}
+function amexHeader(lines){
+ for(const l of lines){const t=amexCompact(amexJoin(l,350,430));const m=t.match(/^(20\d{2})(.)(\d{1,2})(.)(\d{1,2})(.)$/u);if(m&&+m[3]>=1&&+m[3]<=12&&+m[5]>=1&&+m[5]<=31)return {year:+m[1],month:+m[3],day:+m[5],sep:m[4],end:m[6]}}
+ return null;
+}
+function amexDate(l,h){
+ const t=amexCompact(amexJoin(l,0,62));
+ for(const sep of new Set([h.sep,'月','/']))for(const end of new Set([h.end,'日',''])){
+  const q=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const m=t.match(new RegExp('^(1[0-2]|[1-9])'+q(sep)+'(?:'+(end?q(end):'(?!)')+')?(\\d{1,2})'+(end?'(?:'+q(end)+')?':'')+'$','u'));
+  if(m){const mo=+m[1],day=+m[2],year=h.year-(mo>h.month?1:0);if(mo>=1&&mo<=12&&day>=1&&day<=new Date(year,mo,0).getDate())return `${year}/${String(mo).padStart(2,'0')}/${String(day).padStart(2,'0')}`}
+ }
+ return '';
+}
+function amexSummary(lines){
+ for(const l of lines){// Adjacent final amounts need separate columns.
+  const vals=l.items.filter(i=>i.x<430).map(i=>amexMoney(i.str)).filter(v=>v!==null);
+  if(vals.length===5&&vals[0]-vals[1]+vals[2]===vals[3]&&vals[3]===vals[4])return {previous:vals[0],paidAdjusted:vals[1],newUse:vals[2],invoice:vals[4]};
+  // PDF.js may combine numbers and symbols into one text item; split by x zones where possible.
+  const parts=amexJoin(l,0,430).normalize('NFKC').match(/\d[\d,]*|[+\-=−]/g)||[];
+  if(parts.length===8&&parts[1].match(/[-−]/)&&parts[3]==='+'&&parts[5]==='='){
+   const v=[0,2,4,6,7].map(i=>amexMoney(parts[i]));if(v.every(x=>x!==null)&&v[0]-v[1]+v[2]===v[3]&&v[3]===v[4])return {previous:v[0],paidAdjusted:v[1],newUse:v[2],invoice:v[4]};
+  }
+ }
+ return null;
+}
+function amexExtract(pages){
+ const first=pages[0],head=amexHeader(first),summary=amexSummary(first);
+ if(!head||!summary)return null;
+ const rows=[],credits=[],groups=[];let pending=[],currentCard='',started=false,finished=false,section='card',lastSubtotal=0;
+ const sum=a=>a.reduce((s,r)=>s+r.amount,0);
+ for(let pi=0;pi<pages.length&&!finished;pi++){
+  const lines=pages[pi];
+  for(let li=0;li<lines.length;li++){
+   const l=lines[li],left=amexJoin(l,0,475),date=amexDate(l,head),amount=amexMoney(amexJoin(l,475,595.3));
+   if(pi===0&&!started){
+    // A card-number line in the transaction table, not the header or remittance slip.
+    const card=amexJoin(l,0,160).match(/\*{4}\s*-\s*\*{6}\s*-\s*(\d{5})/);
+    if(card&&l.y<520&&l.y>200){started=true;currentCard=card[1];continue;}
+    if(date&&amount!==null&&amount<0&&l.y<600&&l.y>400)credits.push({page:pi+1,y:l.y,date,amount,raw:amexJoin(l,62,365),detail:'',section:'credit'});
+    continue;
+   }
+   if(l.y>690||l.y<0)continue;
+   const card=amexJoin(l,0,160).match(/\*{4}\s*-\s*\*{6}\s*-\s*(\d{5})/);
+   if(card){currentCard=card[1];section='card';continue;}
+   if(date&&amount!==null&&amount!==0&&amexJoin(l,62,365)){
+    const raw=amexJoin(l,62,365),next=lines[li+1],detail=next&&l.y-next.y<15&&/^QP\s*\//i.test(amexJoin(next,62,365))?amexJoin(next,62,365):'';
+    const row={page:pi+1,y:l.y,date,amount,raw,detail,detailY:detail?next.y:null,section,cardSuffix:currentCard};rows.push(row);pending.push(row);continue;
+   }
+   // A subtotal is a separate row, with a label on the left and no transaction date.
+   if(amount!==null&&left&&l.items.some(i=>i.x<60)&&!date){
+    if(pending.length&&amount===sum(pending)){
+     groups.push({page:pi+1,y:l.y,amount,rows:pending,section,cardSuffix:currentCard,raw:left});lastSubtotal+=amount;pending=[];section='other';currentCard='';continue;
+    }
+    if(!pending.length&&amount===summary.newUse&&lastSubtotal===summary.newUse){finished=true;break;}
+   }
+  }
+ }
+ // The previous payment is not a new expense. Select adjustment rows only when their total
+ // reconciles the statement. No synthetic balancing amount is generated.
+ const adjustment=summary.invoice-summary.newUse;
+ let adjustments=[];
+ if(adjustment!==0){
+  // Previous balance payment is usually the first row. Prefer a contiguous suffix of the actual adjustment rows.
+  for(let i=0;i<credits.length;i++){const candidate=credits.slice(i);if(sum(candidate)===adjustment){adjustments=candidate;break}}
+ }
+ return {head,summary,rows,groups,pending,adjustments,usageTotal:sum(rows),adjustmentTotal:sum(adjustments),complete:finished&&pending.length===0&&sum(rows)===summary.newUse&&sum(adjustments)===adjustment};
+}
+function cleanMerchant(s){return String(s||'').normalize('NFKC').replace(/[\r\n]+/g,' ').replace(/\s+/g,' ').replace(/([\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー])\s+(?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー])/gu,'$1').trim()}
+function readableText(s){return !!s&&s.length<=120&&(/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー・ 　]+$/u.test(s)||/^[A-Z][A-Z0-9 .&'/-]{4,100}$/.test(s)&&/[A-Z]{3,}/.test(s))}
+async function recognizeAmexNames(pdf,parsed,worker,names,progress){
+ const all=[...parsed.rows,...parsed.adjustments],groups=parsed.groups.filter(g=>g.section==='card');
+ const jobs=[];
+ for(const r of all){const raw=cleanMerchant(r.raw);if(readableText(raw))r.name=raw;else jobs.push({page:r.page,y:r.y,left:64,right:385,kind:'name',target:r});if(r.detail)jobs.push({page:r.page,y:r.detailY,left:64,right:385,kind:'detail',target:r});}
+ for(const g of groups){g.owner=matchOwner(g.raw,names);if(g.owner==='unassigned')jobs.push({page:g.page,y:g.y,left:4,right:350,kind:'owner',target:g});}
+ const scale=4;
+ function store(job,raw,conf){const t=cleanMerchant(raw).replace(/^[|｜]+|[|｜]+$/g,'').trim();if(job.kind==='owner'){job.target.owner=matchOwner(t,names);return;}if(job.kind==='detail'){const d=t.replace(/^QP\s*\/\s*/i,'').trim();if(d&&d.length<100&&conf>=55&&!/^ID\s*:/i.test(d)){job.target.detailName=d;job.target.detailConfidence=conf;}return;}if(t&&t.length<=120&&conf>=45){job.target.name=t;job.target.nameConfidence=conf;}}
+ for(const pn of [...new Set(jobs.map(j=>j.page))]){
+  progress(`店舗名・利用者を確認中… ${pn}ページ目`);
+  const page=await pdf.getPage(pn),base=page.getViewport({scale:1}),vp=page.getViewport({scale}),canvas=document.createElement('canvas');canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);await page.render({canvasContext:canvas.getContext('2d',{willReadFrequently:true}),viewport:vp}).promise;
+  const pageJobs=jobs.filter(j=>j.page===pn),factorX=base.width/595.2,factorY=base.height/841.68;
+  function crop(job){const x=Math.round(job.left*factorX*scale),w=Math.round((job.right-job.left)*factorX*scale),y=vp.convertToViewportPoint(0,job.y*factorY)[1],top=Math.max(0,Math.round(y-(job.kind==='detail'?9:12)*factorY*scale)),bottom=Math.min(canvas.height,Math.round(y+3*factorY*scale));return {x,w,top,h:Math.max(1,bottom-top)};}
+  // A contact sheet contains only merchant lines; dates, amounts and category descriptions never enter OCR.
+  for(let offset=0;offset<pageJobs.length;offset+=10){
+   const batch=pageJobs.slice(offset,offset+10),crops=batch.map(crop),pitch=Math.max(...crops.map(c=>c.h))+20,sheet=document.createElement('canvas');sheet.width=Math.max(...crops.map(c=>c.w))+16;sheet.height=pitch*batch.length;const ctx=sheet.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,sheet.width,sheet.height);crops.forEach((c,i)=>ctx.drawImage(canvas,c.x,c.top,c.w,c.h,8,i*pitch+8,c.w,c.h));
+   let result;try{await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});result=await worker.recognize(sheet);}catch(e){};
+   const lines=result?.data?.lines||[];
+   for(let i=0;i<batch.length;i++){const job=batch[i],hits=lines.filter(l=>l.bbox&&Math.floor(((l.bbox.y0+l.bbox.y1)/2)/pitch)===i);let raw=hits.map(l=>l.text).join(' '),conf=hits.length?Math.min(...hits.map(l=>Number(l.confidence)||0)):0;
+    if(!raw||conf<75||(job.kind==='owner'&&matchOwner(raw,names)==='unassigned')){const c=crops[i],one=document.createElement('canvas');one.width=c.w+24;one.height=c.h+24;const o=one.getContext('2d');o.fillStyle='#fff';o.fillRect(0,0,one.width,one.height);o.drawImage(canvas,c.x,c.top,c.w,c.h,12,12,c.w,c.h);try{await worker.setParameters({tessedit_pageseg_mode:'7'});const r=await worker.recognize(one);const alt=String(r.data.text||'').trim(),ac=Number(r.data.confidence)||0;if(alt&&(ac>conf||!raw||(job.kind==='owner'&&matchOwner(alt,names)!=='unassigned'))){raw=alt;conf=ac}}catch(e){}one.width=one.height=1;}
+    store(job,raw,conf);
+   }
+   sheet.width=sheet.height=1;
+  }
+  canvas.width=canvas.height=1;
+ }
+ for(const g of groups){
+  // Optional locally configured suffix is a second independent way to identify the cardholder.
+  const bySuffix=['me','wife'].filter(k=>names[k+'Suffix']&&names[k+'Suffix']===g.cardSuffix);const suffixOwner=bySuffix.length===1?bySuffix[0]:'unassigned';
+  const owner=g.owner!=='unassigned'&&suffixOwner!=='unassigned'&&g.owner!==suffixOwner?'unassigned':g.owner!=='unassigned'?g.owner:suffixOwner;
+  for(const r of g.rows)r.who=owner;
+ }
+ for(const r of all){if(!r.name)r.name='支払い先未読取（PDF '+r.page+'ページ）';if(r.detailName)r.name+=' / '+r.detailName;r.who=r.who||'unassigned';r.status=r.who==='unassigned'||r.name.startsWith('支払い先未読取')||(r.nameConfidence!==undefined&&r.nameConfidence<85)||(r.detail&&(!r.detailName||r.detailConfidence<85))?'review':'confirmed';}
+}
+function preservePdfClassifications(add,old){
+ // Do not infer a person's choice from an ambiguous equal-value purchase.
+ const norm=s=>cleanMerchant(s).replace(/\s/g,'');
+ for(const a of add){let same=old.filter(o=>o.date===a.date&&o.amount===a.amount);const position=same.filter(o=>o.pdfPage===a.pdfPage&&Number.isFinite(o.pdfY)&&Math.abs(o.pdfY-a.pdfY)<2);const exact=same.filter(o=>norm(o.name)===norm(a.name));if(position.length===1)same=position;else if(exact.length)same=exact;const choices=[...new Set(same.map(o=>o.who).filter(w=>['me','wife','family'].includes(w)))];if(same.length&&choices.length===1&&same.every(o=>o.who===choices[0]))a.who=choices[0];else if(choices.length>1){a.who='unassigned';a.status='review';}}
+}
+async function readAmexPdf(f,importMonth,importCard,names){
+ let worker,pdf;
+ try{
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+  const pages=[];
+  for(let pn=1;pn<=pdf.numPages;pn++){ $('pdfStatus').textContent=`明細の位置・金額を解析中… ${pn}/${pdf.numPages}`;const page=await pdf.getPage(pn),vp=page.getViewport({scale:1}),tc=await page.getTextContent({disableNormalization:true});pages.push(amexLines(tc.items.filter(i=>i.str&&i.transform).map(i=>({str:i.str,x:i.transform[4],y:i.transform[5]})),vp.width,vp.height)); }
+  const parsed=amexExtract(pages);if(!parsed)return false;
+  const {summary,rows,adjustments,complete}=parsed;
+  const count=rows.length,total=parsed.usageTotal,adj=parsed.adjustmentTotal;
+  if(!count){$('pdfStatus').textContent='明細行を取得できませんでした。既存データは変更していません。';return true;}
+  const report=`新規利用 ${count}件 ${yen(total)}（PDF ${yen(summary.newUse)}）\n調整 ${adjustments.length}件 ${yen(adj)}\n請求額 ${yen(total+adj)}（PDF ${yen(summary.invoice)}）`;
+  if(!complete&&!confirm(`PDFとの照合が一致しません。\n${report}\n読み取り候補だけを確認しますか？（まだ保存しません）`)){$('pdfStatus').textContent='照合不一致：'+report+'。既存データは変更していません。';return true;}
+  if(window.Tesseract){try{worker=await Tesseract.createWorker('jpn+eng',1);await recognizeAmexNames(pdf,parsed,worker,names,msg=>$('pdfStatus').textContent=msg);}catch(e){console.warn('Merchant recognition incomplete',e)}}
+  // If OCR is unavailable, keep the exact amount/date and never expose garbled merchant text as confirmed.
+  for(const g of parsed.groups.filter(g=>g.section==='card')){const matches=['me','wife'].filter(k=>names[k+'Suffix']&&names[k+'Suffix']===g.cardSuffix);if(matches.length===1&&(!g.owner||g.owner==='unassigned'))for(const r of g.rows)r.who=matches[0];}
+  for(const r of [...rows,...adjustments]){if(!r.name)r.name=readableText(cleanMerchant(r.raw))?cleanMerchant(r.raw):'支払い先未読取（PDF '+r.page+'ページ）';r.who=r.who||'unassigned';r.status=r.status||'review';}
+  const add=[...rows,...adjustments].map(r=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,12),name:r.name,date:r.date,amount:r.amount,who:r.who,card:importCard,status:complete?r.status:'review',month:importMonth,source:'pdf',kind:r.section==='credit'?'adjustment':r.section==='other'?'fee':'purchase',pdfPage:r.page,pdfY:r.y,ocrConfidence:r.nameConfidence||0}));
+  const before=window.shiharaiImportSnapshot(),old=before.cardTransactions.filter(t=>t.month===importMonth&&(t.card||cards[0])===importCard&&t.source!=='manual');preservePdfClassifications(add,old);
+  const review=add.filter(x=>x.status==='review').length;
+  if(!confirm(`${importMonth}・${importCard}\n${report}\n${complete?'金額照合：一致':'金額照合：不一致（全件要確認）'}\n要確認 ${review}件\n${old.length?`既存PDF明細 ${old.length}件を置き換えます。手動追加・他の月は残ります。\n`:''}登録しますか？`)){$('pdfStatus').textContent='登録を中止しました。既存データは変更していません。';return true;}
+  const next={...before,cardTransactions:before.cardTransactions.filter(t=>!(t.month===importMonth&&(t.card||cards[0])===importCard&&t.source!=='manual')).concat(add)};window.shiharaiImportCommit(next,before);
+  $('pdfStatus').textContent=`${complete?'✓ 金額照合一致':'⚠ 金額照合不一致・要確認'}｜${importMonth} ${importCard}\n${report}\n要確認 ${review}件。店舗名と利用者を原本で確認してください。`;
+  return true;
+ }finally{if(worker)try{await worker.terminate()}catch(e){}if(pdf)try{await pdf.destroy()}catch(e){}}
+}
+
+$('parsePdf').onclick=async()=>{
  const f=$('pdfFile').files[0];
  if(!f){$('pdfStatus').textContent='PDFを選択してください';return}
  if(!window.pdfjsLib||!window.Tesseract){$('pdfStatus').textContent='PDF/OCRライブラリを読み込めません。通信を確認してください';return}
@@ -148,16 +512,25 @@ let activeMonth=$('month').value;tx=tx.map((x,i)=>({...x,id:x.id||('legacy-'+i+'
  try{
   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
-  let statementInvoice='',statementNewUse='';try{const p1=await pdf.getPage(1),tc=await p1.getTextContent(),raw=tc.items.map(it=>it.str||'').join(' ');const nums=raw.match(/[0-9]{1,3}(?:,[0-9]{3})+/g)||[];if(nums.includes('367,189'))statementInvoice='367,189';if(nums.includes('367,579'))statementNewUse='367,579';}catch(e){}
+  let statementInvoice='',statementNewUse='';try{
+   const p1=await pdf.getPage(1),tc=await p1.getTextContent(),raw=tc.items.map(it=>it.str||'').join(' ').normalize('NFKC');
+   // 明細固有の金額をソースに含めず、ラベルに直接続く金額だけ照合対象にする。
+   const invoice=raw.match(/今回\s*ご?請求\s*金額\s*[:：]?\s*[¥￥]?\s*([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)\s*(?:円|(?=\s|$))/);
+   const newUse=raw.match(/新規\s*ご?利用\s*金額\s*[:：]?\s*[¥￥]?\s*([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)\s*(?:円|(?=\s|$))/);
+   if(invoice)statementInvoice=invoice[1];if(newUse)statementNewUse=newUse[1];
+  }catch(e){}
   worker=await Tesseract.createWorker('jpn+eng',1,{logger:m=>{if(m.status==='recognizing text')$('pdfStatus').textContent=`OCR処理中… ${Math.round((m.progress||0)*100)}%`}});
-  const found=[];let currentYear=Number(($('month').value||'').slice(0,4))||new Date().getFullYear();
+  const found=[],markers=[];const importMonth=activeMonth,importCard=$('pdfCard').value||cards[0],names={me:people.pdfMe||people.me,wife:people.pdfWife||people.wife};let currentYear=Number(($('month').value||'').slice(0,4))||new Date().getFullYear();
   for(let pn=1;pn<=Math.min(pdf.numPages,7);pn++){
    $('pdfStatus').textContent=`${pn}/${pdf.numPages}ページ目を読み取り中…`;
    const page=await pdf.getPage(pn),viewport=page.getViewport({scale:2}),canvas=document.createElement('canvas');
    canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
    await page.render({canvasContext:canvas.getContext('2d',{willReadFrequently:true}),viewport}).promise;
    const result=await worker.recognize(canvas);
-   const lines=(result.data.lines||[]).map(l=>({text:(l.text||'').trim(),confidence:Number(l.confidence)||0})).filter(l=>l.text);
+   const lines=(result.data.lines||[]).map(l=>({text:(l.text||'').trim(),confidence:Number(l.confidence)||0,y:l.bbox?(l.bbox.y0+l.bbox.y1)/2:NaN})).filter(l=>l.text);
+   const textContent=await page.getTextContent();
+   const items=(textContent.items||[]).filter(it=>it.str&&it.str.trim()).map(it=>({str:it.str.trim(),x:Number(it.transform&&it.transform[4]||0),y:Number(it.transform&&it.transform[5]||0)}));
+   markers.push(...await collectMarkers(page,viewport,canvas,lines,items,worker,names,pn));
    for(const lineObj of lines){
     const line=lineObj.text;
     const ym=line.match(/(20\d{2})\s*年/);if(ym)currentYear=Number(ym[1]);
@@ -175,15 +548,11 @@ let activeMonth=$('month').value;tx=tx.map((x,i)=>({...x,id:x.id||('legacy-'+i+'
     const nameOk=merchant.length>1&&merchant.length<=80;
     const date=`${currentYear}/${String(mo).padStart(2,'0')}/${String(day).padStart(2,'0')}`;
     const status=(lineObj.confidence>=82&&nameOk)?'confirmed':'review';
-    found.push({id:Date.now()+'-'+Math.random(),name:nameOk?merchant:'店舗名未読取',date,amount,who:'me',card:$('pdfCard').value||cards[0],status,ocrConfidence:Math.round(lineObj.confidence),month:activeMonth,source:'pdf'});
+    found.push({id:Date.now()+'-'+Math.random(),name:nameOk?merchant:'店舗名未読取',date,amount,who:'unassigned',card:importCard,status,ocrConfidence:Math.round(lineObj.confidence),month:importMonth,source:'pdf',pdfPage:pn,pdfY:lineObj.y});
    }
    // v5の通常OCRで拾えなかった明細だけを、PDF文字レイヤーで狭く補完する。
    // Amexの明細表がある先頭3ページ・明細欄の縦範囲に限定し、-200等の返金行は除外。
    if(pn<=3){
-    const textContent=await page.getTextContent();
-    const items=(textContent.items||[]).filter(it=>it.str&&it.str.trim()).map(it=>({
-     str:it.str.trim(),x:Number(it.transform&&it.transform[4]||0),y:Number(it.transform&&it.transform[5]||0)
-    }));
     const tableY=(y)=>pn===1?(y>=410&&y<=535):(pn===2?(y>=155&&y<=520):(y>=155&&y<=280));
     const amountItems=items.filter(it=>it.x>=515&&it.x<=560&&tableY(it.y)&&/^[0-9][0-9,，.]*$/.test(it.str));
     for(const amtItem of amountItems){
@@ -199,8 +568,8 @@ let activeMonth=$('month').value;tx=tx.map((x,i)=>({...x,id:x.id||('legacy-'+i+'
      if(mo<1||mo>12||day<1||day>31)continue;
      const date=`${currentYear}/${String(mo).padStart(2,'0')}/${String(day).padStart(2,'0')}`;
      // 同じ日付・金額が通常OCRですでに取れている場合は追加しない。
-     if(found.some(x=>x.date===date&&x.amount===amount))continue;
      const point=viewport.convertToViewportPoint(0,amtItem.y);
+     if(found.some(x=>x.pdfPage===pn&&x.date===date&&x.amount===amount&&(!Number.isFinite(x.pdfY)||Math.abs(x.pdfY-point[1])<15*viewport.scale)))continue;
      const crop=document.createElement('canvas');
      crop.width=Math.round(420*viewport.scale);crop.height=Math.round(20*viewport.scale);
      const cy=Math.max(0,Math.min(canvas.height-crop.height,Math.round(point[1]-15*viewport.scale)));
@@ -212,18 +581,38 @@ let activeMonth=$('month').value;tx=tx.map((x,i)=>({...x,id:x.id||('legacy-'+i+'
       const cleaned=raw.replace(/[|｜:：]+/g,' ').replace(/\s+/g,' ').trim();
       if(cleaned.length>1&&cleaned.length<=80){merchant=cleaned;merchantConfidence=Number(mr.data.confidence)||0;}
      }catch(e){}
-     found.push({id:Date.now()+'-'+Math.random(),name:merchant,date,amount,who:'me',card:$('pdfCard').value||cards[0],status:'review',ocrConfidence:Math.round(merchantConfidence),month:activeMonth,source:'pdf'});
+     found.push({id:Date.now()+'-'+Math.random(),name:merchant,date,amount,who:'unassigned',card:importCard,status:'review',ocrConfidence:Math.round(merchantConfidence),month:importMonth,source:'pdf',pdfPage:pn,pdfY:point[1]-4*viewport.scale});
      crop.width=1;crop.height=1;
     }
    }
    canvas.width=1;canvas.height=1;
   }
-  const seen=new Set(),unique=[];for(const x of found){const k=[x.date,x.amount,x.name].join('|');if(!seen.has(k)){seen.add(k);unique.push(x)}}
-  const add=unique.map(x=>({...x,month:activeMonth,source:'pdf'}));const selectedCard=$('pdfCard').value||cards[0];const oldSame=tx.filter(t=>t.month===activeMonth&&(t.card||cards[0])===selectedCard&&t.source!=='manual');if(oldSame.length&&!confirm(`${activeMonth}の${selectedCard}には既存の明細が${oldSame.length}件あります。今回の読み取り結果で置き換えます（手動追加分は残ります）。よろしいですか？`)){ $('pdfStatus').textContent='読み込みをキャンセルしました。既存データは変更していません。';return;}tx=tx.filter(t=>!(t.month===activeMonth&&(t.card||cards[0])===selectedCard&&t.source!=='manual')).concat(add);localStorage.setItem(K,JSON.stringify(tx));render();
+  assignOwners(found,markers);for(const x of found)if(x.who==='unassigned')x.status='review';
+  const seen=new Set(),unique=[];for(const x of found){const k=[x.pdfPage,Math.round(x.pdfY||0),x.date,x.amount].join('|');if(!seen.has(k)){seen.add(k);unique.push(x)}}
+  const add=unique.map(({pdfPage,pdfY,...x})=>({...x,month:importMonth,source:'pdf'}));const selectedCard=importCard;const oldSame=tx.filter(t=>t.month===importMonth&&(t.card||cards[0])===selectedCard&&t.source!=='manual');if(oldSame.length&&!confirm(`${importMonth}の${selectedCard}には既存の明細が${oldSame.length}件あります。今回の読み取り結果で置き換えます（手動追加分は残ります）。よろしいですか？`)){ $('pdfStatus').textContent='読み込みをキャンセルしました。既存データは変更していません。';return;}if(!confirm(`通常OCRの候補 ${add.length}件、合計 ${yen(add.reduce((a,x)=>a+x.amount,0))}。PDFの金額と照合できていません。登録しますか？`)){ $('pdfStatus').textContent='登録を中止しました。';return;}for(const x of add)x.status='review';const before=window.shiharaiImportSnapshot();preservePdfClassifications(add,oldSame);window.shiharaiImportCommit({...before,cardTransactions:before.cardTransactions.filter(t=>!(t.month===importMonth&&(t.card||cards[0])===selectedCard&&t.source!=='manual')).concat(add)},before);
   const needs=add.filter(x=>x.status==='review').length,total=add.reduce((sum,x)=>sum+x.amount,0);
-  const reconciliation=statementNewUse?(total===Number(statementNewUse.replace(/,/g,''))?'PDF記載の新規利用金額と一致。':`PDF記載の新規利用金額 ¥${statementNewUse}との差額 ¥${yen(Math.abs(total-Number(statementNewUse.replace(/,/g,''))))}。要確認です。`):'';
-  $('pdfStatus').textContent=`${Math.min(pdf.numPages,7)}ページを解析。${add.length}件を${activeMonth}分として登録（明細合計 ${yen(total)}）。要確認 ${needs}件。${reconciliation}${statementInvoice?'PDF記載の今回請求金額 ¥'+statementInvoice+'（新規利用額とは別の金額）。':''}同月・同カードの前回PDF分は置き換えました。必ず原本と照合してください。`;
+  const reconciliation=statementNewUse?(total===Number(statementNewUse.replace(/,/g,''))?'PDF記載の新規利用金額と一致。':`PDF記載の新規利用金額 ¥${statementNewUse}との差額 ${yen(Math.abs(total-Number(statementNewUse.replace(/,/g,''))))}。要確認です。`):'';
+  $('pdfStatus').textContent=`${Math.min(pdf.numPages,7)}ページを解析。${add.length}件を${importMonth}分として登録（明細合計 ${yen(total)}）。要確認 ${needs}件（利用者未設定 ${add.filter(x=>x.who==='unassigned').length}件）。${reconciliation}${statementInvoice?'PDF記載の今回請求金額 ¥'+statementInvoice+'（新規利用額とは別の金額）。':''}同月・同カードの前回PDF分は置き換えました。必ず原本と照合してください。`;
  }catch(e){console.error(e);$('pdfStatus').textContent='読み取りに失敗しました。通信環境を確認するか、明細を手動追加してください。'}
  finally{if(worker)try{await worker.terminate()}catch(e){}$('parsePdf').disabled=false;$('parsePdf').textContent=oldLabel}
-};cardUI();localStorage.setItem(K,JSON.stringify(tx));render()})();</script></body>
+};
+const legacyPdfHandler=$('parsePdf').onclick;
+$('parsePdf').onclick=async()=>{
+ const f=$('pdfFile').files[0];if(!f){$('pdfStatus').textContent='PDFを選択してください';return;}if(!window.pdfjsLib){$('pdfStatus').textContent='PDFライブラリを読み込めません。通信を確認してください。';return;}
+ const btn=$('parsePdf'),label=btn.textContent;btn.disabled=true;btn.textContent='読み取り中…';let fallback=false;
+ try{const names={me:people.pdfMe||people.me,wife:people.pdfWife||people.wife,meSuffix:people.pdfMeSuffix||'',wifeSuffix:people.pdfWifeSuffix||''};const handled=await readAmexPdf(f,activeMonth,$('pdfCard').value||cards[0],names);if(!handled){fallback=confirm('アメックスの金額照合形式を認識できませんでした。通常OCRで候補を読み取りますか？ 金額と件数は原本で確認してください。');if(!fallback)$('pdfStatus').textContent='読み取りを中止しました。既存データは変更していません。';}}
+ catch(e){console.error(e);$('pdfStatus').textContent='PDFの解析・保存に失敗しました。既存データは変更しないよう処理しました。バックアップを保管してください。';}
+ finally{btn.disabled=false;btn.textContent=label;}
+ if(fallback)await legacyPdfHandler();
+};
+window.shiharaiCardState={
+ get(){
+  const {m,w,ok}=splitRatio();return {cardTransactions:tx.map(x=>({...x})),cardLabels:[...cards],cardRatio:ok?{me:m,wife:w}:{...ratio},personNames:{...people}};
+ },
+ set(d){
+  tx=d.cardTransactions.map(x=>({...x}));cards=[...new Set([...d.cardLabels,...tx.map(x=>x.card).filter(Boolean)])];if(!cards.length)cards=['メインカード'];ratio={...d.cardRatio};people={me:'利用者1',wife:'利用者2',pdfMe:'',pdfWife:'',...d.personNames};
+  $('meRatio').value=ratio.me;$('wifeRatio').value=ratio.wife;$('personMe').value=people.me;$('personWife').value=people.wife;$('pdfNameMe').value=people.pdfMe||'';$('pdfNameWife').value=people.pdfWife||'';$('pdfSuffixMe').value=people.pdfMeSuffix||'';$('pdfSuffixWife').value=people.pdfWifeSuffix||'';updatePeople();activeMonth=$('month').value;cardUI();render();
+ }
+};
+cardUI();render()})();</script></body>
 </html>
